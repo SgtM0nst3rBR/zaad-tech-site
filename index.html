@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaad Tech</title>
+<meta name="description" id="metaDesc" content="">
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f1620; --card:#121a26; --card2:#16202e;
+    --line:#1f2b3a; --line2:#263548;
+    --txt:#e6edf5; --muted:#8aa0b8; --muted2:#5f7389;
+    --accent:#22d3ee; --accent2:#3b82f6; --accent3:#0ea5e9;
+    --green:#10b981; --red:#ef4444; --amber:#f59e0b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(1000px 500px at 0% 0%, rgba(59,130,246,.10), transparent 55%),
+      var(--bg);
+    color:var(--txt); line-height:1.55; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  html[dir=rtl] body{text-align:right}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(10,14,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;letter-spacing:.3px}
+  .logo .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;font-weight:900;box-shadow:0 6px 20px rgba(34,211,238,.35)}
+  .logo b{color:var(--accent)}
+  .navright{display:flex;align-items:center;gap:20px}
+  .navlinks{display:flex;gap:20px;font-size:.92rem}
+  .navlinks a{color:var(--muted);text-decoration:none;transition:.2s}
+  .navlinks a:hover{color:var(--txt)}
+  .langsel{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:6px 10px}
+  .langsel svg{width:15px;height:15px;color:var(--accent);flex:none}
+  .langsel select{background:transparent;border:none;color:var(--txt);font-size:.88rem;outline:none;cursor:pointer}
+  .langsel select option{background:var(--card)}
+  @media(max-width:760px){.navlinks{display:none}}
+
+  .hero{padding:52px 0 26px;text-align:center}
+  .hero h1{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;letter-spacing:-.5px}
+  .hero h1 span{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{color:var(--muted);margin-top:10px;font-size:1.02rem}
+
+  .ipbox{margin:30px auto 0;max-width:620px;background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line2);border-radius:22px;padding:30px 26px;position:relative;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+  .ipbox::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 160px at 50% -20%,rgba(34,211,238,.18),transparent)}
+  .ipbox .lbl{position:relative;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:2px}
+  .ipval{position:relative;font-size:clamp(1.9rem,6vw,3rem);font-weight:800;font-family:'Consolas','SF Mono',monospace;margin:6px 0 2px;word-break:break-all;direction:ltr}
+  .ipv6{position:relative;color:var(--muted);font-family:monospace;font-size:.92rem;word-break:break-all;min-height:1.2em;direction:ltr}
+  .copybtn{position:relative;margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04161b;border:none;padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s;font-size:.92rem}
+  .copybtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .chip{background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;font-size:.84rem;color:var(--muted)}
+  .chip b{color:var(--txt);font-weight:600}
+
+  section.block{padding:30px 0}
+  .block h2{font-size:1.15rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+  .block h2 .i{width:26px;height:26px;border-radius:7px;background:rgba(34,211,238,.12);display:grid;place-items:center;color:var(--accent);font-size:.9rem}
+  .block .hint{color:var(--muted2);font-size:.86rem;margin-bottom:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;transition:.2s}
+  .card:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .card .ct{display:flex;align-items:center;gap:9px;font-weight:600;font-size:.96rem;margin-bottom:12px}
+  .card .ct .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .row:last-child{border-bottom:none}
+  .row .k{color:var(--muted)}
+  .row .v{color:var(--txt);text-align:end;font-weight:500;word-break:break-word;max-width:62%}
+
+  #map{width:100%;height:170px;border:0;border-radius:12px;margin-top:12px;filter:grayscale(.2) contrast(1.05);background:var(--bg2)}
+
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .tool .ct{display:flex;align-items:center;gap:9px;font-weight:600;margin-bottom:6px}
+  .tool .desc{color:var(--muted2);font-size:.84rem;margin-bottom:14px}
+  .inputrow{display:flex;gap:8px;flex-wrap:wrap}
+  input[type=text],select.fld{background:var(--bg2);border:1px solid var(--line2);color:var(--txt);padding:10px 12px;border-radius:9px;font-size:.9rem;flex:1;min-width:120px;outline:none}
+  input[type=text]:focus{border-color:var(--accent)}
+  .btn{background:linear-gradient(135deg,var(--accent2),var(--accent3));color:#fff;border:none;padding:10px 18px;border-radius:9px;font-weight:600;cursor:pointer;font-size:.9rem;transition:.2s;white-space:nowrap}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);color:var(--muted)}
+  .out{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:'Consolas',monospace;font-size:.85rem;color:var(--muted);min-height:44px;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto;direction:ltr;text-align:left}
+  .out .ok{color:var(--green)} .out .err{color:var(--red)}
+
+  .scorecard{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line2);border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:640px){.scorecard{grid-template-columns:1fr}}
+  .riskhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .riskbadge{font-size:1.05rem;font-weight:800;padding:9px 18px;border-radius:12px;letter-spacing:.3px}
+  .r-low{background:rgba(16,185,129,.14);color:var(--green);border:1px solid rgba(16,185,129,.35)}
+  .r-mid{background:rgba(245,158,11,.14);color:var(--amber);border:1px solid rgba(245,158,11,.35)}
+  .r-high{background:rgba(239,68,68,.14);color:var(--red);border:1px solid rgba(239,68,68,.4)}
+  .r-na{background:rgba(255,255,255,.04);color:var(--muted2);border:1px solid var(--line2)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .b{padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid}
+  .b.yes{background:rgba(239,68,68,.12);color:#fca5a5;border-color:rgba(239,68,68,.3)}
+  .b.no{background:rgba(255,255,255,.03);color:var(--muted2);border-color:var(--line2)}
+  .b.type{background:rgba(34,211,238,.12);color:var(--accent);border-color:rgba(34,211,238,.3);font-size:.95rem;padding:8px 16px}
+  .meter{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+  .meter>span{display:block;height:100%;border-radius:999px;transition:.6s}
+
+  .speedgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sp{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .sp .n{font-size:1.5rem;font-weight:800;color:var(--accent);font-family:monospace}
+  .sp .u{font-size:.72rem;color:var(--muted2);text-transform:uppercase;letter-spacing:1px}
+  .sp .t{font-size:.8rem;color:var(--muted);margin-top:4px}
+
+  .phase2{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px dashed var(--line2);border-radius:var(--radius);padding:20px}
+  .phase2 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .phase2 .tag{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:var(--amber);border-radius:8px;padding:6px 12px;font-size:.82rem}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;text-align:center;color:var(--muted2);font-size:.85rem}
+  footer b{color:var(--accent)}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#04161b;padding:11px 22px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><div class="mark">Z</div>ZAAD<b>TECH</b></div>
+    <div class="navright">
+      <nav class="navlinks">
+        <a href="#info" data-i18n="nav_data"></a>
+        <a href="#dns" data-i18n="nav_dns"></a>
+        <a href="#speed" data-i18n="nav_speed"></a>
+        <a href="#webrtc" data-i18n="nav_webrtc"></a>
+      </nav>
+      <div class="langsel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <select id="langSel" aria-label="Language"></select>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1 data-i18n-html="hero_title"></h1>
+    <p class="sub" data-i18n="hero_sub"></p>
+    <div class="ipbox">
+      <div class="lbl" data-i18n="ip_label"></div>
+      <div class="ipval" id="ip"><span class="spin"></span><span data-i18n="detecting"></span></div>
+      <div class="ipv6" id="ip6"></div>
+      <button class="copybtn" id="copy"><span>⧉</span> <span data-i18n="copy"></span></button>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="block" id="score">
+    <h2><span class="i">🛡</span> <span data-i18n="score_h2"></span></h2>
+    <p class="hint" data-i18n="score_hint"></p>
+    <div class="scorecard">
+      <div>
+        <div class="riskhead">
+          <div class="riskbadge r-na" id="riskBadge"><span class="spin"></span><span data-i18n="analyzing"></span></div>
+          <div id="ipType"></div>
+        </div>
+        <div class="meter"><span id="riskMeter" style="width:0%;background:var(--muted2)"></span></div>
+        <div class="badges" id="ipFlags"></div>
+      </div>
+      <div id="scoreRows"></div>
+    </div>
+  </section>
+
+  <section class="block" id="info">
+    <h2><span class="i">◎</span> <span data-i18n="info_h2"></span></h2>
+    <p class="hint" data-i18n="info_hint"></p>
+    <div class="grid">
+      <div class="card">
+        <div class="ct"><span class="dot"></span><span data-i18n="c_loc"></span></div>
+        <div id="geo"></div>
+        <iframe id="map" loading="lazy" title="map"></iframe>
+      </div>
+      <div class="card">
+        <div class="ct"><span class="dot"></span><span data-i18n="c_browser"></span></div>
+        <div id="browser"></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span class="dot"></span><span data-i18n="c_system"></span></div>
+        <div id="system"></div>
+      </div>
+      <div class="card">
+        <div class="ct"><span class="dot"></span><span data-i18n="c_conn"></span></div>
+        <div id="conn"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="i">⚙</span> <span data-i18n="tools_h2"></span></h2>
+    <p class="hint" data-i18n="tools_hint"></p>
+    <div class="grid">
+
+      <div class="tool" id="dns">
+        <div class="ct">🔎 <span data-i18n="dns_t"></span></div>
+        <div class="desc" data-i18n="dns_d"></div>
+        <div class="inputrow">
+          <input type="text" id="dnsName" value="google.com">
+          <select class="fld" id="dnsType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option><option>SOA</option></select>
+          <button class="btn" id="dnsBtn" data-i18n="dns_b"></button>
+        </div>
+        <div class="out" id="dnsOut" data-i18n="dns_hint"></div>
+      </div>
+
+      <div class="tool" id="ping">
+        <div class="ct">📶 <span data-i18n="ping_t"></span></div>
+        <div class="desc" data-i18n="ping_d"></div>
+        <div class="inputrow"><button class="btn" id="pingBtn" data-i18n="ping_b"></button></div>
+        <div class="out" id="pingOut" data-i18n="ping_hint"></div>
+      </div>
+
+      <div class="tool">
+        <div class="ct">🧾 <span data-i18n="rdap_t"></span></div>
+        <div class="desc" data-i18n="rdap_d"></div>
+        <div class="inputrow">
+          <input type="text" id="rdapName" value="zaad-tech.com">
+          <button class="btn" id="rdapBtn" data-i18n="rdap_b"></button>
+        </div>
+        <div class="out" id="rdapOut" data-i18n="rdap_hint"></div>
+      </div>
+
+      <div class="tool" id="webrtc">
+        <div class="ct">🛡️ <span data-i18n="rtc_t"></span></div>
+        <div class="desc" data-i18n="rtc_d"></div>
+        <div class="inputrow"><button class="btn ghost" id="rtcBtn" data-i18n="rtc_b"></button></div>
+        <div class="out" id="rtcOut" data-i18n="rtc_hint"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="block" id="speed">
+    <h2><span class="i">🚀</span> <span data-i18n="speed_h2"></span></h2>
+    <p class="hint" data-i18n="speed_hint"></p>
+    <div class="tool">
+      <div class="speedgrid">
+        <div class="sp"><div class="n" id="spDown">—</div><div class="u">Mbps</div><div class="t" data-i18n="sp_down"></div></div>
+        <div class="sp"><div class="n" id="spUp">—</div><div class="u">Mbps</div><div class="t" data-i18n="sp_up"></div></div>
+        <div class="sp"><div class="n" id="spPing">—</div><div class="u">ms</div><div class="t" data-i18n="sp_ping"></div></div>
+      </div>
+      <div class="inputrow" style="margin-top:14px"><button class="btn" id="speedBtn" style="flex:1" data-i18n="speed_b"></button></div>
+      <div class="out" id="speedOut" data-i18n="speed_note" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="i">🧩</span> <span data-i18n="p2_h2"></span></h2>
+    <p class="hint" data-i18n="p2_hint"></p>
+    <div class="phase2">
+      <div style="color:var(--muted)" data-i18n="p2_intro"></div>
+      <div class="tags">
+        <span class="tag" data-i18n="tag_ports"></span>
+        <span class="tag" data-i18n="tag_trace"></span>
+        <span class="tag" data-i18n="tag_whois"></span>
+        <span class="tag" data-i18n="tag_rbl"></span>
+        <span class="tag" data-i18n="tag_mtu"></span>
+        <span class="tag" data-i18n="tag_headers"></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <b>ZAAD TECH</b> — <span data-i18n="foot_tag"></span> &nbsp;·&nbsp; zaad-tech.com<br>
+  <span style="color:var(--muted2);font-size:.78rem" data-i18n="foot_note"></span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== i18n ===================== */
+const I18N={
+en:{_name:"English",_dir:"ltr",meta_title:"My IP & network tools",meta_desc:"Find your public IP, location, ISP, speed test, DNS lookup, WebRTC leak and more.",
+nav_data:"My data",nav_dns:"DNS",nav_speed:"Speed",nav_webrtc:"WebRTC",
+hero_title:'What is <span>my IP</span>?',hero_sub:"Your public IP address, location, ISP and network diagnostic tools.",ip_label:"Your public IP (IPv4)",detecting:"detecting…",copy:"Copy IP",copied:"IP copied!",
+score_h2:"IP reputation & type",score_hint:"Classifies the connection source (residential, datacenter, mobile) and risk indicators.",analyzing:"analyzing…",risk:"Risk",low:"LOW",mid:"MEDIUM",high:"HIGH",t_res:"Residential",t_dc:"Datacenter / Hosting",t_mob:"Mobile (carrier)",conn_type:"Connection type",company:"Carrier / network",is_dc:"Datacenter / Hosting",vpn_proxy:"VPN / Proxy",risk_score:"Risk score",yes:"Yes",no:"No",needs_key:"requires proxycheck.io key",heuristic:"heuristic",score_unavail:"Classification unavailable",score_noip:"could not identify the IP",score_nodata:"no data",
+info_h2:"My data",info_hint:"Detected automatically from your connection and browser.",c_loc:"Location & ISP",c_browser:"Browser",c_system:"System & Screen",c_conn:"Connection",loading:"Loading…",unavail:"unavailable",
+r_country:"Country",r_region:"Region",r_city:"City",r_postal:"Postal code",r_coords:"Coordinates",r_isp:"ISP",r_org:"Organization",r_tz:"Time zone",r_utc:"UTC",r_browser:"Browser",r_os:"System",r_mobile:"Mobile",r_lang:"Language",r_langs:"Languages",r_ua:"User-Agent",r_res:"Resolution",r_win:"Window",r_dpr:"Pixel ratio",r_color:"Color depth",r_tzname:"Time zone",r_cpu:"CPU cores",r_mem:"Memory (approx.)",r_touch:"Touch",r_cookies:"Cookies",r_dnt:"Do Not Track",r_efftype:"Effective type",r_downlink:"Downlink",r_rtt:"Latency (RTT)",r_savedata:"Data saver",r_type:"Type",en_:"Enabled",dis_:"Disabled",not_exposed:"not exposed by the browser",unknown:"Unknown",
+tools_h2:"Tools",tools_hint:"They run right in your browser, nothing to install.",dns_t:"DNS lookup",dns_d:"Resolves a domain's records via DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Look up",dns_hint:"Enter a domain and click Look up.",querying:"querying…",dns_none:"No records",dns_recs:"record(s)",dns_fail:"Lookup failed (network may be blocking DNS-over-HTTPS).",
+ping_t:"Latency (ping)",ping_d:"Measures response time to Cloudflare edge servers.",ping_b:"Measure latency",ping_hint:"Click to measure your connection's ping.",measuring:"measuring…",p_min:"Minimum",p_med:"Median",p_jit:"Jitter",ping_fail:"Measurement failed (test server unreachable on your network).",
+rdap_t:"Domain info (RDAP)",rdap_d:"Registration, dates and status of a domain (when publicly available).",rdap_b:"Search",rdap_hint:"Enter a domain and click Search.",searching:"searching…",rd_status:"Status",rd_reg:"Registered",rd_exp:"Expires",rd_upd:"Updated",rd_ns:"Nameservers",rdap_fail:"No public RDAP data for this domain (or TLD not supported).",
+rtc_t:"WebRTC leak",rtc_d:"Shows local/public IPs WebRTC may expose — useful to check a VPN.",rtc_b:"Check leak",rtc_hint:"Click to check what the browser exposes.",checking:"checking…",rtc_none:"No IP exposed (good sign).",rtc_found:"IPs detected via WebRTC:",rtc_local:"local",rtc_pub:"public",rtc_unavail:"WebRTC unavailable in this browser.",
+speed_h2:"Speed test",speed_hint:"Download, upload and latency measured against Cloudflare edge.",sp_down:"Download",sp_up:"Upload",sp_ping:"Ping",speed_b:"Start speed test",speed_note:"The test downloads and uploads a few MB of test data. May use mobile data.",sp_lat:"measuring latency…",sp_dl:"measuring download…",sp_ul:"measuring upload…",speed_done:"Test complete.",speed_fail:"Test failed (speed server unreachable on your network).",
+p2_h2:"Tools that need a server",p2_hint:"They don't run on a static site. I can add them in phase 2 with a small backend.",p2_intro:"These require your own server (e.g. a serverless function) because the browser can't run them for security reasons:",tag_ports:"Port scan",tag_trace:"Traceroute",tag_whois:"Full WHOIS",tag_rbl:"Blacklist / RBL",tag_mtu:"MTU test",tag_headers:"Server HTTP headers",
+foot_tag:"network & diagnostic tools",foot_note:"No data is stored. Everything is processed in your browser."},
+
+pt:{_name:"Português",_dir:"ltr",meta_title:"Meu IP e ferramentas de rede",meta_desc:"Descubra seu IP público, localização, operadora, teste de velocidade, DNS, vazamento WebRTC e mais.",
+nav_data:"Meus dados",nav_dns:"DNS",nav_speed:"Velocidade",nav_webrtc:"WebRTC",
+hero_title:'Qual é o <span>meu IP</span>?',hero_sub:"Seu endereço IP público, localização, operadora e ferramentas de diagnóstico de rede.",ip_label:"Seu IP público (IPv4)",detecting:"detectando…",copy:"Copiar IP",copied:"IP copiado!",
+score_h2:"Reputação e tipo do IP",score_hint:"Classifica a origem da conexão (residencial, datacenter, móvel) e indicadores de risco.",analyzing:"analisando…",risk:"Risco",low:"BAIXO",mid:"MÉDIO",high:"ALTO",t_res:"Residencial",t_dc:"Datacenter / Hosting",t_mob:"Móvel (operadora)",conn_type:"Tipo de conexão",company:"Operadora / rede",is_dc:"Datacenter / Hosting",vpn_proxy:"VPN / Proxy",risk_score:"Pontuação de risco",yes:"Sim",no:"Não",needs_key:"requer chave proxycheck.io",heuristic:"heurística",score_unavail:"Classificação indisponível",score_noip:"não foi possível identificar o IP",score_nodata:"sem dados",
+info_h2:"Meus dados",info_hint:"Detectado automaticamente a partir da sua conexão e do seu navegador.",c_loc:"Localização e operadora",c_browser:"Navegador",c_system:"Sistema e tela",c_conn:"Conexão",loading:"Carregando…",unavail:"indisponível",
+r_country:"País",r_region:"Região",r_city:"Cidade",r_postal:"CEP",r_coords:"Coordenadas",r_isp:"Operadora (ISP)",r_org:"Organização",r_tz:"Fuso",r_utc:"UTC",r_browser:"Navegador",r_os:"Sistema",r_mobile:"Mobile",r_lang:"Idioma",r_langs:"Idiomas",r_ua:"User-Agent",r_res:"Resolução",r_win:"Janela",r_dpr:"Densidade (DPR)",r_color:"Cor",r_tzname:"Fuso horário",r_cpu:"Núcleos CPU",r_mem:"Memória (aprox.)",r_touch:"Toque",r_cookies:"Cookies",r_dnt:"Do Not Track",r_efftype:"Tipo efetivo",r_downlink:"Downlink",r_rtt:"Latência (RTT)",r_savedata:"Economia de dados",r_type:"Tipo",en_:"Ativados",dis_:"Desativados",not_exposed:"não exposta pelo navegador",unknown:"Desconhecido",
+tools_h2:"Ferramentas",tools_hint:"Rodam direto no seu navegador, sem instalar nada.",dns_t:"Consulta DNS",dns_d:"Resolve registros de um domínio via DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Consultar",dns_hint:"Digite um domínio e clique em Consultar.",querying:"consultando…",dns_none:"Sem registros",dns_recs:"registro(s)",dns_fail:"Falha na consulta (rede pode estar bloqueando DNS-over-HTTPS).",
+ping_t:"Latência (ping)",ping_d:"Mede o tempo de resposta até servidores de borda da Cloudflare.",ping_b:"Medir latência",ping_hint:"Clique para medir o ping da sua conexão.",measuring:"medindo…",p_min:"Mínimo",p_med:"Mediana",p_jit:"Jitter",ping_fail:"Falha ao medir (servidor de teste inacessível na sua rede).",
+rdap_t:"Informações de domínio (RDAP)",rdap_d:"Registro, datas e situação de um domínio (quando disponível publicamente).",rdap_b:"Buscar",rdap_hint:"Digite um domínio e clique em Buscar.",searching:"buscando…",rd_status:"Situação",rd_reg:"Registrado",rd_exp:"Expira",rd_upd:"Atualizado",rd_ns:"Nameservers",rdap_fail:"Sem dados RDAP públicos para este domínio (ou TLD não suportado).",
+rtc_t:"Vazamento WebRTC",rtc_d:"Mostra IPs locais/públicos que o WebRTC pode expor — útil para checar VPN.",rtc_b:"Verificar vazamento",rtc_hint:"Clique para verificar o que o navegador expõe.",checking:"verificando…",rtc_none:"Nenhum IP exposto (bom sinal).",rtc_found:"IPs detectados via WebRTC:",rtc_local:"local",rtc_pub:"público",rtc_unavail:"WebRTC indisponível neste navegador.",
+speed_h2:"Teste de velocidade",speed_hint:"Download, upload e latência medidos contra a borda da Cloudflare.",sp_down:"Download",sp_up:"Upload",sp_ping:"Ping",speed_b:"Iniciar teste de velocidade",speed_note:"O teste baixa e envia alguns MB de dados de teste. Pode consumir franquia móvel.",sp_lat:"medindo latência…",sp_dl:"medindo download…",sp_ul:"medindo upload…",speed_done:"Teste concluído.",speed_fail:"Falha no teste (servidor de velocidade inacessível na sua rede).",
+p2_h2:"Ferramentas que precisam de servidor",p2_hint:"Não rodam em um site estático. Posso adicioná-las na fase 2, com um pequeno backend.",p2_intro:"Estas exigem um servidor próprio (ex.: função serverless) porque o navegador não consegue executá-las por segurança:",tag_ports:"Scan de portas",tag_trace:"Traceroute",tag_whois:"Whois completo",tag_rbl:"Blacklist / RBL",tag_mtu:"Teste de MTU",tag_headers:"Headers HTTP do servidor",
+foot_tag:"ferramentas de rede e diagnóstico",foot_note:"Nenhum dado é armazenado. Tudo é processado no seu navegador."},
+
+es:{_name:"Español",_dir:"ltr",meta_title:"Mi IP y herramientas de red",meta_desc:"Descubre tu IP pública, ubicación, operador, test de velocidad, DNS, fuga WebRTC y más.",
+nav_data:"Mis datos",nav_dns:"DNS",nav_speed:"Velocidad",nav_webrtc:"WebRTC",
+hero_title:'¿Cuál es <span>mi IP</span>?',hero_sub:"Tu dirección IP pública, ubicación, operador y herramientas de diagnóstico de red.",ip_label:"Tu IP pública (IPv4)",detecting:"detectando…",copy:"Copiar IP",copied:"¡IP copiada!",
+score_h2:"Reputación y tipo de IP",score_hint:"Clasifica el origen de la conexión (residencial, centro de datos, móvil) e indicadores de riesgo.",analyzing:"analizando…",risk:"Riesgo",low:"BAJO",mid:"MEDIO",high:"ALTO",t_res:"Residencial",t_dc:"Centro de datos / Hosting",t_mob:"Móvil (operador)",conn_type:"Tipo de conexión",company:"Operador / red",is_dc:"Centro de datos / Hosting",vpn_proxy:"VPN / Proxy",risk_score:"Puntuación de riesgo",yes:"Sí",no:"No",needs_key:"requiere clave de proxycheck.io",heuristic:"heurística",score_unavail:"Clasificación no disponible",score_noip:"no se pudo identificar la IP",score_nodata:"sin datos",
+info_h2:"Mis datos",info_hint:"Detectado automáticamente a partir de tu conexión y navegador.",c_loc:"Ubicación y operador",c_browser:"Navegador",c_system:"Sistema y pantalla",c_conn:"Conexión",loading:"Cargando…",unavail:"no disponible",
+r_country:"País",r_region:"Región",r_city:"Ciudad",r_postal:"Código postal",r_coords:"Coordenadas",r_isp:"Operador (ISP)",r_org:"Organización",r_tz:"Zona horaria",r_utc:"UTC",r_browser:"Navegador",r_os:"Sistema",r_mobile:"Móvil",r_lang:"Idioma",r_langs:"Idiomas",r_ua:"User-Agent",r_res:"Resolución",r_win:"Ventana",r_dpr:"Densidad (DPR)",r_color:"Color",r_tzname:"Zona horaria",r_cpu:"Núcleos CPU",r_mem:"Memoria (aprox.)",r_touch:"Táctil",r_cookies:"Cookies",r_dnt:"Do Not Track",r_efftype:"Tipo efectivo",r_downlink:"Descarga",r_rtt:"Latencia (RTT)",r_savedata:"Ahorro de datos",r_type:"Tipo",en_:"Activadas",dis_:"Desactivadas",not_exposed:"no expuesta por el navegador",unknown:"Desconocido",
+tools_h2:"Herramientas",tools_hint:"Se ejecutan en tu navegador, sin instalar nada.",dns_t:"Consulta DNS",dns_d:"Resuelve los registros de un dominio vía DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Consultar",dns_hint:"Escribe un dominio y pulsa Consultar.",querying:"consultando…",dns_none:"Sin registros",dns_recs:"registro(s)",dns_fail:"Error en la consulta (la red puede estar bloqueando DNS-over-HTTPS).",
+ping_t:"Latencia (ping)",ping_d:"Mide el tiempo de respuesta a servidores de borde de Cloudflare.",ping_b:"Medir latencia",ping_hint:"Pulsa para medir el ping de tu conexión.",measuring:"midiendo…",p_min:"Mínimo",p_med:"Mediana",p_jit:"Jitter",ping_fail:"Error al medir (servidor de prueba inaccesible en tu red).",
+rdap_t:"Información de dominio (RDAP)",rdap_d:"Registro, fechas y estado de un dominio (cuando está disponible públicamente).",rdap_b:"Buscar",rdap_hint:"Escribe un dominio y pulsa Buscar.",searching:"buscando…",rd_status:"Estado",rd_reg:"Registrado",rd_exp:"Expira",rd_upd:"Actualizado",rd_ns:"Servidores DNS",rdap_fail:"Sin datos RDAP públicos para este dominio (o TLD no admitido).",
+rtc_t:"Fuga de WebRTC",rtc_d:"Muestra las IP locales/públicas que WebRTC puede exponer — útil para comprobar una VPN.",rtc_b:"Comprobar fuga",rtc_hint:"Pulsa para comprobar qué expone el navegador.",checking:"comprobando…",rtc_none:"Ninguna IP expuesta (buena señal).",rtc_found:"IP detectadas vía WebRTC:",rtc_local:"local",rtc_pub:"pública",rtc_unavail:"WebRTC no disponible en este navegador.",
+speed_h2:"Test de velocidad",speed_hint:"Descarga, subida y latencia medidas contra el borde de Cloudflare.",sp_down:"Descarga",sp_up:"Subida",sp_ping:"Ping",speed_b:"Iniciar test de velocidad",speed_note:"El test descarga y envía algunos MB de datos de prueba. Puede consumir datos móviles.",sp_lat:"midiendo latencia…",sp_dl:"midiendo descarga…",sp_ul:"midiendo subida…",speed_done:"Test completado.",speed_fail:"Error en el test (servidor de velocidad inaccesible en tu red).",
+p2_h2:"Herramientas que necesitan servidor",p2_hint:"No funcionan en un sitio estático. Puedo añadirlas en la fase 2 con un pequeño backend.",p2_intro:"Requieren un servidor propio (p. ej. una función serverless) porque el navegador no puede ejecutarlas por seguridad:",tag_ports:"Escaneo de puertos",tag_trace:"Traceroute",tag_whois:"WHOIS completo",tag_rbl:"Listas negras / RBL",tag_mtu:"Prueba de MTU",tag_headers:"Cabeceras HTTP del servidor",
+foot_tag:"herramientas de red y diagnóstico",foot_note:"No se almacena ningún dato. Todo se procesa en tu navegador."},
+
+fr:{_name:"Français",_dir:"ltr",meta_title:"Mon IP et outils réseau",meta_desc:"Trouvez votre IP publique, localisation, opérateur, test de débit, DNS, fuite WebRTC et plus.",
+nav_data:"Mes données",nav_dns:"DNS",nav_speed:"Débit",nav_webrtc:"WebRTC",
+hero_title:'Quelle est <span>mon IP</span> ?',hero_sub:"Votre adresse IP publique, localisation, opérateur et outils de diagnostic réseau.",ip_label:"Votre IP publique (IPv4)",detecting:"détection…",copy:"Copier l'IP",copied:"IP copiée !",
+score_h2:"Réputation et type d'IP",score_hint:"Classe l'origine de la connexion (résidentielle, datacenter, mobile) et les indicateurs de risque.",analyzing:"analyse…",risk:"Risque",low:"FAIBLE",mid:"MOYEN",high:"ÉLEVÉ",t_res:"Résidentielle",t_dc:"Datacenter / Hébergement",t_mob:"Mobile (opérateur)",conn_type:"Type de connexion",company:"Opérateur / réseau",is_dc:"Datacenter / Hébergement",vpn_proxy:"VPN / Proxy",risk_score:"Score de risque",yes:"Oui",no:"Non",needs_key:"nécessite une clé proxycheck.io",heuristic:"heuristique",score_unavail:"Classification indisponible",score_noip:"impossible d'identifier l'IP",score_nodata:"aucune donnée",
+info_h2:"Mes données",info_hint:"Détecté automatiquement à partir de votre connexion et de votre navigateur.",c_loc:"Localisation et opérateur",c_browser:"Navigateur",c_system:"Système et écran",c_conn:"Connexion",loading:"Chargement…",unavail:"indisponible",
+r_country:"Pays",r_region:"Région",r_city:"Ville",r_postal:"Code postal",r_coords:"Coordonnées",r_isp:"Opérateur (FAI)",r_org:"Organisation",r_tz:"Fuseau horaire",r_utc:"UTC",r_browser:"Navigateur",r_os:"Système",r_mobile:"Mobile",r_lang:"Langue",r_langs:"Langues",r_ua:"User-Agent",r_res:"Résolution",r_win:"Fenêtre",r_dpr:"Densité (DPR)",r_color:"Couleur",r_tzname:"Fuseau horaire",r_cpu:"Cœurs CPU",r_mem:"Mémoire (approx.)",r_touch:"Tactile",r_cookies:"Cookies",r_dnt:"Do Not Track",r_efftype:"Type effectif",r_downlink:"Débit descendant",r_rtt:"Latence (RTT)",r_savedata:"Économie de données",r_type:"Type",en_:"Activés",dis_:"Désactivés",not_exposed:"non exposée par le navigateur",unknown:"Inconnu",
+tools_h2:"Outils",tools_hint:"Ils s'exécutent directement dans votre navigateur, rien à installer.",dns_t:"Requête DNS",dns_d:"Résout les enregistrements d'un domaine via DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Interroger",dns_hint:"Saisissez un domaine et cliquez sur Interroger.",querying:"requête…",dns_none:"Aucun enregistrement",dns_recs:"enregistrement(s)",dns_fail:"Échec de la requête (le réseau bloque peut-être DNS-over-HTTPS).",
+ping_t:"Latence (ping)",ping_d:"Mesure le temps de réponse vers les serveurs edge de Cloudflare.",ping_b:"Mesurer la latence",ping_hint:"Cliquez pour mesurer le ping de votre connexion.",measuring:"mesure…",p_min:"Minimum",p_med:"Médiane",p_jit:"Gigue",ping_fail:"Échec de la mesure (serveur de test inaccessible sur votre réseau).",
+rdap_t:"Infos de domaine (RDAP)",rdap_d:"Enregistrement, dates et statut d'un domaine (si disponible publiquement).",rdap_b:"Rechercher",rdap_hint:"Saisissez un domaine et cliquez sur Rechercher.",searching:"recherche…",rd_status:"Statut",rd_reg:"Enregistré",rd_exp:"Expire",rd_upd:"Mis à jour",rd_ns:"Serveurs DNS",rdap_fail:"Aucune donnée RDAP publique pour ce domaine (ou TLD non pris en charge).",
+rtc_t:"Fuite WebRTC",rtc_d:"Affiche les IP locales/publiques que WebRTC peut exposer — utile pour vérifier un VPN.",rtc_b:"Vérifier la fuite",rtc_hint:"Cliquez pour vérifier ce que le navigateur expose.",checking:"vérification…",rtc_none:"Aucune IP exposée (bon signe).",rtc_found:"IP détectées via WebRTC :",rtc_local:"locale",rtc_pub:"publique",rtc_unavail:"WebRTC indisponible dans ce navigateur.",
+speed_h2:"Test de débit",speed_hint:"Téléchargement, envoi et latence mesurés vers l'edge Cloudflare.",sp_down:"Téléchargement",sp_up:"Envoi",sp_ping:"Ping",speed_b:"Lancer le test de débit",speed_note:"Le test télécharge et envoie quelques Mo de données de test. Peut consommer des données mobiles.",sp_lat:"mesure de la latence…",sp_dl:"mesure du téléchargement…",sp_ul:"mesure de l'envoi…",speed_done:"Test terminé.",speed_fail:"Échec du test (serveur de débit inaccessible sur votre réseau).",
+p2_h2:"Outils nécessitant un serveur",p2_hint:"Ils ne fonctionnent pas sur un site statique. Je peux les ajouter en phase 2 avec un petit backend.",p2_intro:"Ils nécessitent votre propre serveur (p. ex. une fonction serverless) car le navigateur ne peut pas les exécuter pour des raisons de sécurité :",tag_ports:"Scan de ports",tag_trace:"Traceroute",tag_whois:"WHOIS complet",tag_rbl:"Listes noires / RBL",tag_mtu:"Test MTU",tag_headers:"En-têtes HTTP du serveur",
+foot_tag:"outils réseau et diagnostic",foot_note:"Aucune donnée n'est stockée. Tout est traité dans votre navigateur."},
+
+de:{_name:"Deutsch",_dir:"ltr",meta_title:"Meine IP & Netzwerk-Tools",meta_desc:"Ermitteln Sie Ihre öffentliche IP, Standort, Anbieter, Speedtest, DNS, WebRTC-Leck und mehr.",
+nav_data:"Meine Daten",nav_dns:"DNS",nav_speed:"Geschwindigkeit",nav_webrtc:"WebRTC",
+hero_title:'Wie lautet <span>meine IP</span>?',hero_sub:"Ihre öffentliche IP-Adresse, Standort, Anbieter und Netzwerk-Diagnosetools.",ip_label:"Ihre öffentliche IP (IPv4)",detecting:"wird erkannt…",copy:"IP kopieren",copied:"IP kopiert!",
+score_h2:"IP-Reputation & Typ",score_hint:"Klassifiziert die Herkunft der Verbindung (privat, Rechenzentrum, mobil) und Risikoindikatoren.",analyzing:"wird analysiert…",risk:"Risiko",low:"NIEDRIG",mid:"MITTEL",high:"HOCH",t_res:"Privat (Residential)",t_dc:"Rechenzentrum / Hosting",t_mob:"Mobil (Anbieter)",conn_type:"Verbindungstyp",company:"Anbieter / Netz",is_dc:"Rechenzentrum / Hosting",vpn_proxy:"VPN / Proxy",risk_score:"Risikobewertung",yes:"Ja",no:"Nein",needs_key:"erfordert proxycheck.io-Schlüssel",heuristic:"Heuristik",score_unavail:"Klassifizierung nicht verfügbar",score_noip:"IP konnte nicht ermittelt werden",score_nodata:"keine Daten",
+info_h2:"Meine Daten",info_hint:"Automatisch aus Ihrer Verbindung und Ihrem Browser erkannt.",c_loc:"Standort & Anbieter",c_browser:"Browser",c_system:"System & Bildschirm",c_conn:"Verbindung",loading:"Wird geladen…",unavail:"nicht verfügbar",
+r_country:"Land",r_region:"Region",r_city:"Stadt",r_postal:"PLZ",r_coords:"Koordinaten",r_isp:"Anbieter (ISP)",r_org:"Organisation",r_tz:"Zeitzone",r_utc:"UTC",r_browser:"Browser",r_os:"System",r_mobile:"Mobil",r_lang:"Sprache",r_langs:"Sprachen",r_ua:"User-Agent",r_res:"Auflösung",r_win:"Fenster",r_dpr:"Pixeldichte (DPR)",r_color:"Farbtiefe",r_tzname:"Zeitzone",r_cpu:"CPU-Kerne",r_mem:"Speicher (ca.)",r_touch:"Touch",r_cookies:"Cookies",r_dnt:"Do Not Track",r_efftype:"Effektiver Typ",r_downlink:"Downlink",r_rtt:"Latenz (RTT)",r_savedata:"Datensparmodus",r_type:"Typ",en_:"Aktiviert",dis_:"Deaktiviert",not_exposed:"vom Browser nicht offengelegt",unknown:"Unbekannt",
+tools_h2:"Werkzeuge",tools_hint:"Laufen direkt im Browser, keine Installation nötig.",dns_t:"DNS-Abfrage",dns_d:"Löst die Einträge einer Domain per DNS-over-HTTPS (Google/Cloudflare) auf.",dns_b:"Abfragen",dns_hint:"Domain eingeben und auf Abfragen klicken.",querying:"wird abgefragt…",dns_none:"Keine Einträge",dns_recs:"Eintrag/Einträge",dns_fail:"Abfrage fehlgeschlagen (Netzwerk blockiert evtl. DNS-over-HTTPS).",
+ping_t:"Latenz (Ping)",ping_d:"Misst die Antwortzeit zu Cloudflare-Edge-Servern.",ping_b:"Latenz messen",ping_hint:"Klicken, um den Ping Ihrer Verbindung zu messen.",measuring:"wird gemessen…",p_min:"Minimum",p_med:"Median",p_jit:"Jitter",ping_fail:"Messung fehlgeschlagen (Testserver in Ihrem Netzwerk nicht erreichbar).",
+rdap_t:"Domain-Infos (RDAP)",rdap_d:"Registrierung, Daten und Status einer Domain (sofern öffentlich verfügbar).",rdap_b:"Suchen",rdap_hint:"Domain eingeben und auf Suchen klicken.",searching:"wird gesucht…",rd_status:"Status",rd_reg:"Registriert",rd_exp:"Läuft ab",rd_upd:"Aktualisiert",rd_ns:"Nameserver",rdap_fail:"Keine öffentlichen RDAP-Daten für diese Domain (oder TLD nicht unterstützt).",
+rtc_t:"WebRTC-Leck",rtc_d:"Zeigt lokale/öffentliche IPs, die WebRTC offenlegen kann — nützlich zur VPN-Prüfung.",rtc_b:"Leck prüfen",rtc_hint:"Klicken, um zu prüfen, was der Browser offenlegt.",checking:"wird geprüft…",rtc_none:"Keine IP offengelegt (gutes Zeichen).",rtc_found:"Über WebRTC erkannte IPs:",rtc_local:"lokal",rtc_pub:"öffentlich",rtc_unavail:"WebRTC in diesem Browser nicht verfügbar.",
+speed_h2:"Geschwindigkeitstest",speed_hint:"Download, Upload und Latenz gegen die Cloudflare-Edge gemessen.",sp_down:"Download",sp_up:"Upload",sp_ping:"Ping",speed_b:"Geschwindigkeitstest starten",speed_note:"Der Test lädt einige MB Testdaten herunter und hoch. Kann mobiles Datenvolumen verbrauchen.",sp_lat:"Latenz wird gemessen…",sp_dl:"Download wird gemessen…",sp_ul:"Upload wird gemessen…",speed_done:"Test abgeschlossen.",speed_fail:"Test fehlgeschlagen (Geschwindigkeitsserver in Ihrem Netzwerk nicht erreichbar).",
+p2_h2:"Werkzeuge, die einen Server benötigen",p2_hint:"Sie laufen nicht auf einer statischen Seite. Ich kann sie in Phase 2 mit einem kleinen Backend ergänzen.",p2_intro:"Diese benötigen einen eigenen Server (z. B. eine Serverless-Funktion), weil der Browser sie aus Sicherheitsgründen nicht ausführen kann:",tag_ports:"Portscan",tag_trace:"Traceroute",tag_whois:"Vollständiges WHOIS",tag_rbl:"Blacklist / RBL",tag_mtu:"MTU-Test",tag_headers:"HTTP-Header des Servers",
+foot_tag:"Netzwerk- & Diagnosewerkzeuge",foot_note:"Es werden keine Daten gespeichert. Alles wird in Ihrem Browser verarbeitet."},
+
+it:{_name:"Italiano",_dir:"ltr",meta_title:"Il mio IP e strumenti di rete",meta_desc:"Scopri il tuo IP pubblico, posizione, operatore, test di velocità, DNS, fuga WebRTC e altro.",
+nav_data:"I miei dati",nav_dns:"DNS",nav_speed:"Velocità",nav_webrtc:"WebRTC",
+hero_title:'Qual è il <span>mio IP</span>?',hero_sub:"Il tuo indirizzo IP pubblico, posizione, operatore e strumenti di diagnostica di rete.",ip_label:"Il tuo IP pubblico (IPv4)",detecting:"rilevamento…",copy:"Copia IP",copied:"IP copiato!",
+score_h2:"Reputazione e tipo di IP",score_hint:"Classifica l'origine della connessione (residenziale, datacenter, mobile) e gli indicatori di rischio.",analyzing:"analisi…",risk:"Rischio",low:"BASSO",mid:"MEDIO",high:"ALTO",t_res:"Residenziale",t_dc:"Datacenter / Hosting",t_mob:"Mobile (operatore)",conn_type:"Tipo di connessione",company:"Operatore / rete",is_dc:"Datacenter / Hosting",vpn_proxy:"VPN / Proxy",risk_score:"Punteggio di rischio",yes:"Sì",no:"No",needs_key:"richiede una chiave proxycheck.io",heuristic:"euristica",score_unavail:"Classificazione non disponibile",score_noip:"impossibile identificare l'IP",score_nodata:"nessun dato",
+info_h2:"I miei dati",info_hint:"Rilevato automaticamente dalla tua connessione e dal tuo browser.",c_loc:"Posizione e operatore",c_browser:"Browser",c_system:"Sistema e schermo",c_conn:"Connessione",loading:"Caricamento…",unavail:"non disponibile",
+r_country:"Paese",r_region:"Regione",r_city:"Città",r_postal:"CAP",r_coords:"Coordinate",r_isp:"Operatore (ISP)",r_org:"Organizzazione",r_tz:"Fuso orario",r_utc:"UTC",r_browser:"Browser",r_os:"Sistema",r_mobile:"Mobile",r_lang:"Lingua",r_langs:"Lingue",r_ua:"User-Agent",r_res:"Risoluzione",r_win:"Finestra",r_dpr:"Densità (DPR)",r_color:"Colore",r_tzname:"Fuso orario",r_cpu:"Core CPU",r_mem:"Memoria (circa)",r_touch:"Touch",r_cookies:"Cookie",r_dnt:"Do Not Track",r_efftype:"Tipo effettivo",r_downlink:"Downlink",r_rtt:"Latenza (RTT)",r_savedata:"Risparmio dati",r_type:"Tipo",en_:"Attivati",dis_:"Disattivati",not_exposed:"non esposta dal browser",unknown:"Sconosciuto",
+tools_h2:"Strumenti",tools_hint:"Funzionano direttamente nel tuo browser, senza installare nulla.",dns_t:"Interrogazione DNS",dns_d:"Risolve i record di un dominio via DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Interroga",dns_hint:"Inserisci un dominio e clicca Interroga.",querying:"interrogazione…",dns_none:"Nessun record",dns_recs:"record",dns_fail:"Interrogazione non riuscita (la rete potrebbe bloccare DNS-over-HTTPS).",
+ping_t:"Latenza (ping)",ping_d:"Misura il tempo di risposta verso i server edge di Cloudflare.",ping_b:"Misura latenza",ping_hint:"Clicca per misurare il ping della tua connessione.",measuring:"misurazione…",p_min:"Minimo",p_med:"Mediana",p_jit:"Jitter",ping_fail:"Misurazione non riuscita (server di test irraggiungibile nella tua rete).",
+rdap_t:"Info dominio (RDAP)",rdap_d:"Registrazione, date e stato di un dominio (quando disponibili pubblicamente).",rdap_b:"Cerca",rdap_hint:"Inserisci un dominio e clicca Cerca.",searching:"ricerca…",rd_status:"Stato",rd_reg:"Registrato",rd_exp:"Scade",rd_upd:"Aggiornato",rd_ns:"Nameserver",rdap_fail:"Nessun dato RDAP pubblico per questo dominio (o TLD non supportato).",
+rtc_t:"Fuga WebRTC",rtc_d:"Mostra gli IP locali/pubblici che WebRTC può esporre — utile per verificare una VPN.",rtc_b:"Verifica fuga",rtc_hint:"Clicca per verificare cosa espone il browser.",checking:"verifica…",rtc_none:"Nessun IP esposto (buon segno).",rtc_found:"IP rilevati via WebRTC:",rtc_local:"locale",rtc_pub:"pubblico",rtc_unavail:"WebRTC non disponibile in questo browser.",
+speed_h2:"Test di velocità",speed_hint:"Download, upload e latenza misurati verso l'edge Cloudflare.",sp_down:"Download",sp_up:"Upload",sp_ping:"Ping",speed_b:"Avvia test di velocità",speed_note:"Il test scarica e invia alcuni MB di dati di prova. Può consumare traffico mobile.",sp_lat:"misurazione latenza…",sp_dl:"misurazione download…",sp_ul:"misurazione upload…",speed_done:"Test completato.",speed_fail:"Test non riuscito (server di velocità irraggiungibile nella tua rete).",
+p2_h2:"Strumenti che richiedono un server",p2_hint:"Non funzionano su un sito statico. Posso aggiungerli nella fase 2 con un piccolo backend.",p2_intro:"Richiedono un server proprio (es. una funzione serverless) perché il browser non può eseguirli per motivi di sicurezza:",tag_ports:"Scansione porte",tag_trace:"Traceroute",tag_whois:"WHOIS completo",tag_rbl:"Blacklist / RBL",tag_mtu:"Test MTU",tag_headers:"Header HTTP del server",
+foot_tag:"strumenti di rete e diagnostica",foot_note:"Nessun dato viene memorizzato. Tutto è elaborato nel tuo browser."},
+
+ru:{_name:"Русский",_dir:"ltr",meta_title:"Мой IP и сетевые инструменты",meta_desc:"Узнайте свой публичный IP, местоположение, провайдера, тест скорости, DNS, утечку WebRTC и другое.",
+nav_data:"Мои данные",nav_dns:"DNS",nav_speed:"Скорость",nav_webrtc:"WebRTC",
+hero_title:'Какой у меня <span>IP</span>?',hero_sub:"Ваш публичный IP-адрес, местоположение, провайдер и инструменты диагностики сети.",ip_label:"Ваш публичный IP (IPv4)",detecting:"определение…",copy:"Копировать IP",copied:"IP скопирован!",
+score_h2:"Репутация и тип IP",score_hint:"Определяет тип подключения (домашнее, дата-центр, мобильное) и индикаторы риска.",analyzing:"анализ…",risk:"Риск",low:"НИЗКИЙ",mid:"СРЕДНИЙ",high:"ВЫСОКИЙ",t_res:"Домашнее",t_dc:"Дата-центр / Хостинг",t_mob:"Мобильное (оператор)",conn_type:"Тип подключения",company:"Оператор / сеть",is_dc:"Дата-центр / Хостинг",vpn_proxy:"VPN / Прокси",risk_score:"Оценка риска",yes:"Да",no:"Нет",needs_key:"требуется ключ proxycheck.io",heuristic:"эвристика",score_unavail:"Классификация недоступна",score_noip:"не удалось определить IP",score_nodata:"нет данных",
+info_h2:"Мои данные",info_hint:"Определяется автоматически по вашему подключению и браузеру.",c_loc:"Местоположение и провайдер",c_browser:"Браузер",c_system:"Система и экран",c_conn:"Подключение",loading:"Загрузка…",unavail:"недоступно",
+r_country:"Страна",r_region:"Регион",r_city:"Город",r_postal:"Индекс",r_coords:"Координаты",r_isp:"Провайдер",r_org:"Организация",r_tz:"Часовой пояс",r_utc:"UTC",r_browser:"Браузер",r_os:"Система",r_mobile:"Мобильный",r_lang:"Язык",r_langs:"Языки",r_ua:"User-Agent",r_res:"Разрешение",r_win:"Окно",r_dpr:"Плотность пикселей",r_color:"Глубина цвета",r_tzname:"Часовой пояс",r_cpu:"Ядра ЦП",r_mem:"Память (прибл.)",r_touch:"Сенсор",r_cookies:"Куки",r_dnt:"Do Not Track",r_efftype:"Тип соединения",r_downlink:"Входящая",r_rtt:"Задержка (RTT)",r_savedata:"Экономия трафика",r_type:"Тип",en_:"Включены",dis_:"Отключены",not_exposed:"не раскрывается браузером",unknown:"Неизвестно",
+tools_h2:"Инструменты",tools_hint:"Работают прямо в браузере, ничего устанавливать не нужно.",dns_t:"DNS-запрос",dns_d:"Разрешает записи домена через DNS-over-HTTPS (Google/Cloudflare).",dns_b:"Запросить",dns_hint:"Введите домен и нажмите «Запросить».",querying:"запрос…",dns_none:"Нет записей",dns_recs:"запис(и)",dns_fail:"Ошибка запроса (сеть может блокировать DNS-over-HTTPS).",
+ping_t:"Задержка (ping)",ping_d:"Измеряет время отклика до серверов Cloudflare.",ping_b:"Измерить задержку",ping_hint:"Нажмите, чтобы измерить пинг.",measuring:"измерение…",p_min:"Минимум",p_med:"Медиана",p_jit:"Джиттер",ping_fail:"Не удалось измерить (тест-сервер недоступен в вашей сети).",
+rdap_t:"Инфо о домене (RDAP)",rdap_d:"Регистрация, даты и статус домена (если доступно публично).",rdap_b:"Найти",rdap_hint:"Введите домен и нажмите «Найти».",searching:"поиск…",rd_status:"Статус",rd_reg:"Зарегистрирован",rd_exp:"Истекает",rd_upd:"Обновлён",rd_ns:"DNS-серверы",rdap_fail:"Нет публичных данных RDAP для этого домена (или TLD не поддерживается).",
+rtc_t:"Утечка WebRTC",rtc_d:"Показывает локальные/публичные IP, которые может раскрыть WebRTC — полезно для проверки VPN.",rtc_b:"Проверить утечку",rtc_hint:"Нажмите, чтобы проверить, что раскрывает браузер.",checking:"проверка…",rtc_none:"IP не раскрыты (хороший знак).",rtc_found:"IP, обнаруженные через WebRTC:",rtc_local:"локальный",rtc_pub:"публичный",rtc_unavail:"WebRTC недоступен в этом браузере.",
+speed_h2:"Тест скорости",speed_hint:"Загрузка, отдача и задержка измеряются до серверов Cloudflare.",sp_down:"Загрузка",sp_up:"Отдача",sp_ping:"Пинг",speed_b:"Запустить тест скорости",speed_note:"Тест скачивает и отправляет несколько МБ данных. Может расходовать мобильный трафик.",sp_lat:"измерение задержки…",sp_dl:"измерение загрузки…",sp_ul:"измерение отдачи…",speed_done:"Тест завершён.",speed_fail:"Ошибка теста (сервер скорости недоступен в вашей сети).",
+p2_h2:"Инструменты, которым нужен сервер",p2_hint:"Они не работают на статическом сайте. Можно добавить во 2-й фазе с небольшим бэкендом.",p2_intro:"Им нужен собственный сервер (например, serverless-функция), потому что браузер не может выполнять их из соображений безопасности:",tag_ports:"Сканер портов",tag_trace:"Traceroute",tag_whois:"Полный WHOIS",tag_rbl:"Чёрные списки / RBL",tag_mtu:"Тест MTU",tag_headers:"HTTP-заголовки сервера",
+foot_tag:"инструменты сети и диагностики",foot_note:"Данные не сохраняются. Всё обрабатывается в вашем браузере."}
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let LANG='en';
+function t(k){const d=I18N[LANG]||I18N.en;return (d[k]!==undefined?d[k]:(I18N.en[k]!==undefined?I18N.en[k]:k));}
+function rows(el,obj){el.innerHTML=Object.entries(obj).map(([k,v])=>
+  `<div class="row"><span class="k">${k}</span><span class="v">${v==null||v===''?'—':esc(v)}</span></div>`).join('')}
+function toast(k){const e=$('#toast');e.textContent=t(k);e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1500)}
+
+function applyLang(lang){
+  LANG=I18N[lang]?lang:'en';
+  const d=I18N[LANG];
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=d._dir||'ltr';
+  document.title='Zaad Tech — '+t('meta_title');
+  $('#metaDesc').setAttribute('content',t('meta_desc'));
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  $('#langSel').value=LANG;
+  try{localStorage.setItem('zt_lang',LANG);}catch(e){}
+  if(LOADED) renderDynamic();
+}
+function buildLangSelector(){
+  $('#langSel').innerHTML=Object.keys(I18N).map(k=>`<option value="${k}">${I18N[k]._name}</option>`).join('');
+  $('#langSel').onchange=e=>applyLang(e.target.value);
+}
+function pickLang(){
+  try{const s=localStorage.getItem('zt_lang');if(s&&I18N[s])return s;}catch(e){}
+  const langs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];
+  for(const l of langs){const base=(l||'').toLowerCase().split('-')[0];if(I18N[base])return base;}
+  return 'en';
+}
+
+/* ===================== state ===================== */
+let GEO=null, IP6='', LOADED=false;
+function renderDynamic(){ renderGeo(); loadBrowser(); loadSystem(); loadConn(); classifyScore(GEO&&GEO.ip?GEO:null); }
+
+/* ---------- IP + Geo ---------- */
+function normalize(d,src){
+  if(!d) return null;
+  if(src==='ipwho') return d.success===false?null:d;
+  if(src==='ipapi'){ if(d.error) return null;
+    return {ip:d.ip,type:d.version==='IPv6'?'IPv6':'IPv4',country:d.country_name,country_code:d.country_code,
+      region:d.region,city:d.city,postal:d.postal,latitude:d.latitude,longitude:d.longitude,flag:{emoji:''},
+      timezone:{id:d.timezone,utc:d.utc_offset},connection:{isp:d.org,org:d.org,asn:(d.asn||'').replace('AS','')}};
+  }
+  return null;
+}
+async function loadIP(){
+  let data=null;
+  try{const r=await fetch('https://ipwho.is/',{cache:'no-store'});data=normalize(await r.json(),'ipwho');}catch(e){}
+  if(!data){try{const r=await fetch('https://ipapi.co/json/',{cache:'no-store'});data=normalize(await r.json(),'ipapi');}catch(e){}}
+  if(!data){try{const r=await fetch('https://api.ipify.org?format=json');const j=await r.json();data={ip:j.ip,connection:{}};}catch(e){}}
+  GEO=data; LOADED=true; renderDynamic();
+  try{const r=await fetch('https://api64.ipify.org?format=json');const j=await r.json();
+    if(j.ip&&j.ip.includes(':')&&(!data||j.ip!==data.ip)){IP6=j.ip;$('#ip6').textContent='IPv6: '+j.ip;}}catch(e){}
+}
+function renderGeo(){
+  const d=GEO;
+  if(d&&d.ip) $('#ip').textContent=d.ip; else $('#ip').innerHTML=`<span class="err" style="font-size:1rem">${t('unavail')}</span>`;
+  if(IP6) $('#ip6').textContent='IPv6: '+IP6;
+  if(!d||!d.ip){ $('#geo').innerHTML=`<div class="row"><span class="k">${t('c_loc')}</span><span class="v">${t('unavail')}</span></div>`; $('#chips').innerHTML=''; return; }
+  const c=d.connection||{},tz=d.timezone||{};
+  $('#chips').innerHTML=[
+    d.country?`<span class="chip">${(d.flag&&d.flag.emoji)||'🌐'} <b>${esc(d.country)}</b></span>`:'',
+    d.city?`<span class="chip">📍 <b>${esc(d.city)}</b></span>`:'',
+    c.isp?`<span class="chip">🏢 <b>${esc(c.isp)}</b></span>`:'',
+    c.asn?`<span class="chip">AS<b>${esc(c.asn)}</b></span>`:''
+  ].join('');
+  const o={};
+  o[t('r_country')]=`${(d.flag&&d.flag.emoji)||''} ${d.country||''} ${d.country_code?('('+d.country_code+')'):''}`.trim();
+  o[t('r_region')]=d.region; o[t('r_city')]=d.city; o[t('r_postal')]=d.postal;
+  o[t('r_coords')]=d.latitude?`${(+d.latitude).toFixed(4)}, ${(+d.longitude).toFixed(4)}`:'—';
+  o[t('r_isp')]=c.isp; o[t('r_org')]=c.org; o[t('r_tz')]=tz.id; o[t('r_utc')]=tz.utc;
+  rows($('#geo'),o);
+  if(d.latitude){const la=+d.latitude,lo=+d.longitude,dd=.04;
+    $('#map').src=`https://www.openstreetmap.org/export/embed.html?bbox=${lo-dd}%2C${la-dd}%2C${lo+dd}%2C${la+dd}&layer=mapnik&marker=${la}%2C${lo}`;}
+}
+
+$('#copy').onclick=()=>{const ip=($('#ip').textContent||'').trim();if(ip&&ip!==t('unavail')&&!ip.includes('…')){navigator.clipboard&&navigator.clipboard.writeText(ip);toast('copied');}};
+
+/* ---------- Browser / System / Conn ---------- */
+function loadBrowser(){
+  const ua=navigator.userAgent;
+  const br=/edg/i.test(ua)?'Edge':/opr|opera/i.test(ua)?'Opera':/chrome|crios/i.test(ua)?'Chrome':/firefox|fxios/i.test(ua)?'Firefox':/safari/i.test(ua)?'Safari':t('unknown');
+  const os=/windows nt 10/i.test(ua)?'Windows 10/11':/windows/i.test(ua)?'Windows':/android/i.test(ua)?'Android':/iphone|ipad|ipod/i.test(ua)?'iOS':/mac os x/i.test(ua)?'macOS':/linux/i.test(ua)?'Linux':t('unknown');
+  const o={};
+  o[t('r_browser')]=br; o[t('r_os')]=os;
+  o[t('r_mobile')]=(navigator.userAgentData&&navigator.userAgentData.mobile)||/mobi/i.test(ua)?t('yes'):t('no');
+  o[t('r_lang')]=navigator.language; o[t('r_langs')]=(navigator.languages||[]).join(', '); o[t('r_ua')]=ua;
+  rows($('#browser'),o);
+}
+function loadSystem(){
+  const o={};
+  o[t('r_res')]=`${screen.width} × ${screen.height}`; o[t('r_win')]=`${window.innerWidth} × ${window.innerHeight}`;
+  o[t('r_dpr')]=window.devicePixelRatio+'×'; o[t('r_color')]=screen.colorDepth+' bits';
+  o[t('r_tzname')]=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  o[t('r_cpu')]=navigator.hardwareConcurrency||'—'; o[t('r_mem')]=navigator.deviceMemory?navigator.deviceMemory+' GB':'—';
+  o[t('r_touch')]=navigator.maxTouchPoints>0?t('yes')+' ('+navigator.maxTouchPoints+')':t('no');
+  o[t('r_cookies')]=navigator.cookieEnabled?t('en_'):t('dis_');
+  o[t('r_dnt')]=navigator.doNotTrack==='1'?t('en_'):t('no');
+  rows($('#system'),o);
+}
+function loadConn(){
+  const c=navigator.connection||navigator.webkitConnection;
+  if(!c){rows($('#conn'),{[t('r_type')]:t('not_exposed')});return;}
+  const o={};
+  o[t('r_efftype')]=(c.effectiveType||'—').toUpperCase(); o[t('r_downlink')]=c.downlink?c.downlink+' Mbps':'—';
+  o[t('r_rtt')]=c.rtt!=null?c.rtt+' ms':'—'; o[t('r_savedata')]=c.saveData?t('en_'):t('dis_'); o[t('r_type')]=c.type||'—';
+  rows($('#conn'),o);
+}
+
+/* ---------- Score ---------- */
+const PROXYCHECK_KEY='';
+const HOST_RE=/(amazon|\baws\b|google|microsoft|azure|\bovh\b|hetzner|digital\s?ocean|linode|akamai|vultr|contabo|leaseweb|choopa|\bm247\b|hostinger|godaddy|namecheap|data\s?center|colocation|\bvps\b|dedicated|\bcloud\b|cloudflare|fastly|oracle cloud|alibaba|tencent|hosting|host\b)/i;
+const MOBILE_RE=/(mobile|wireless|cellular|celular|\bvivo\b|\bclaro\b|\btim\b|m[óo]vel|\blte\b|\b[45]g\b)/i;
+function pbadge(v,label){ if(v===null||v===undefined) return `<span class="b no">? ${label}</span>`;
+  return `<span class="b ${v?'yes':'no'}">${v?'⚠':'✓'} ${label}</span>`; }
+async function classifyScore(data){
+  const rb=$('#riskBadge'),tl=$('#ipType'),fl=$('#ipFlags'),mt=$('#riskMeter');
+  if(!data||!data.ip){ rb.className='riskbadge r-na';rb.textContent=t('score_unavail');
+    tl.innerHTML=`<span class="b no">${t('score_noip')}</span>`; mt.style.width='0%';
+    $('#scoreRows').innerHTML=`<div class="row"><span class="k">${t('score_h2')}</span><span class="v">${t('score_nodata')}</span></div>`; return; }
+  const c=data.connection||{};
+  const hay=[c.isp,c.org,c.domain].filter(Boolean).join(' ');
+  let dc=HOST_RE.test(hay), mob=!dc&&MOBILE_RE.test(hay);
+  let proxy=null,vpn=null,risk=null,ptype=null;
+  if(PROXYCHECK_KEY){
+    try{const r=await fetch(`https://proxycheck.io/v2/${data.ip}?key=${PROXYCHECK_KEY}&vpn=3&risk=1&asn=1`);
+      const j=await r.json();const rec=j[data.ip];
+      if(rec&&rec.proxy!==undefined){proxy=rec.proxy==='yes';ptype=rec.type;risk=(rec.risk!=null?+rec.risk:null);
+        vpn=/vpn/i.test(rec.type||''); if(/hosting|data\s?center/i.test(rec.type||''))dc=true;
+        if(/residential/i.test(rec.type||'')){dc=false;mob=false;}}
+    }catch(e){}
+  }
+  const tipo = dc?t('t_dc'):(mob?t('t_mob'):t('t_res'));
+  const isHigh=vpn||proxy||(risk!=null&&risk>=66), isMid=dc||(risk!=null&&risk>=33);
+  const lvl = risk!=null
+    ? (risk>=66?[t('high'),'r-high',Math.max(risk,70),'var(--red)']:risk>=33?[t('mid'),'r-mid',risk,'var(--amber)']:[t('low'),'r-low',Math.max(risk,12),'var(--green)'])
+    : (isHigh?[t('high'),'r-high',90,'var(--red)']:isMid?[t('mid'),'r-mid',55,'var(--amber)']:[t('low'),'r-low',15,'var(--green)']);
+  rb.className='riskbadge '+lvl[1];rb.textContent=t('risk')+' '+lvl[0];
+  mt.style.width=lvl[2]+'%';mt.style.background=lvl[3];
+  tl.innerHTML=`<span class="b type">${esc(tipo)}</span>`;
+  fl.innerHTML=[`<span class="b ${dc?'yes':'no'}">${dc?'⚠':'✓'} Datacenter</span>`,pbadge(vpn,'VPN'),pbadge(proxy,'Proxy'),
+    `<span class="b ${mob?'type':'no'}">${mob?'📶':'✓'} ${t('r_mobile')}</span>`].join('');
+  rows($('#scoreRows'),{
+    [t('conn_type')]:tipo,
+    [t('company')]:c.isp||c.org,
+    ['ASN']:c.asn?('AS'+c.asn):'—',
+    [t('is_dc')]:dc?t('yes'):t('no'),
+    [t('vpn_proxy')]:(vpn||proxy)?t('yes'):(PROXYCHECK_KEY?t('no'):t('needs_key')),
+    [t('risk_score')]:risk!=null?(risk+'/100'):(t('heuristic')+' · '+lvl[0])
+  });
+}
+
+/* ---------- DNS ---------- */
+$('#dnsBtn').onclick=async()=>{
+  const name=$('#dnsName').value.trim(),type=$('#dnsType').value,out=$('#dnsOut');
+  if(!name){out.textContent=t('dns_hint');return;}
+  out.innerHTML='<span class="spin"></span>'+t('querying');
+  try{
+    let j;
+    try{const r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`);j=await r.json();}
+    catch(e1){const r=await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,{headers:{accept:'application/dns-json'}});j=await r.json();}
+    if(!j.Answer){out.innerHTML=`<span class="err">${t('dns_none')} (${type}) — ${esc(name)}</span>`;return;}
+    out.innerHTML=`<span class="ok">✓ ${j.Answer.length} ${t('dns_recs')} (${type}):</span>\n`+j.Answer.map(a=>`  ${esc(a.data)}  (TTL ${a.TTL}s)`).join('\n');
+  }catch(e){out.innerHTML=`<span class="err">${t('dns_fail')}</span>`;}
+};
+/* ---------- Ping ---------- */
+$('#pingBtn').onclick=async()=>{
+  const out=$('#pingOut');out.innerHTML='<span class="spin"></span>'+t('measuring');
+  const url='https://speed.cloudflare.com/__down?bytes=1000';const arr=[];
+  try{
+    for(let i=0;i<6;i++){const s=performance.now();await fetch(url+'&r='+Math.random(),{cache:'no-store'});arr.push(performance.now()-s);}
+    arr.sort((a,b)=>a-b);
+    out.innerHTML=`<span class="ok">✓</span>\n  ${t('p_min')}: ${arr[0].toFixed(0)} ms\n  ${t('p_med')}: ${arr[2].toFixed(0)} ms\n  ${t('p_jit')}: ${(arr[arr.length-1]-arr[0]).toFixed(0)} ms`;
+  }catch(e){out.innerHTML=`<span class="err">${t('ping_fail')}</span>`;}
+};
+/* ---------- RDAP ---------- */
+$('#rdapBtn').onclick=async()=>{
+  const name=$('#rdapName').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,''),out=$('#rdapOut');
+  if(!name){out.textContent=t('rdap_hint');return;}
+  out.innerHTML='<span class="spin"></span>'+t('searching');
+  try{
+    const r=await fetch('https://rdap.org/domain/'+encodeURIComponent(name));if(!r.ok)throw 0;
+    const j=await r.json();const ev=Object.fromEntries((j.events||[]).map(e=>[e.eventAction,e.eventDate]));
+    const ns=(j.nameservers||[]).map(n=>n.ldhName).join(', ');
+    out.innerHTML=`<span class="ok">✓ ${esc(j.ldhName||name)}</span>\n`+
+      `  ${t('rd_status')}: ${(j.status||['—']).join(', ')}\n`+
+      `  ${t('rd_reg')}: ${ev.registration?ev.registration.slice(0,10):'—'}\n`+
+      `  ${t('rd_exp')}: ${ev.expiration?ev.expiration.slice(0,10):'—'}\n`+
+      `  ${t('rd_upd')}: ${ev['last changed']?ev['last changed'].slice(0,10):'—'}\n`+
+      `  ${t('rd_ns')}: ${ns||'—'}`;
+  }catch(e){out.innerHTML=`<span class="err">${t('rdap_fail')}</span>`;}
+};
+/* ---------- WebRTC ---------- */
+$('#rtcBtn').onclick=()=>{
+  const out=$('#rtcOut');out.innerHTML='<span class="spin"></span>'+t('checking');
+  const ips=new Set();
+  try{
+    const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+    pc.createDataChannel('x');
+    pc.onicecandidate=e=>{
+      if(!e.candidate){
+        if(!ips.size)out.innerHTML=`<span class="ok">✓ ${t('rtc_none')}</span>`;
+        else out.innerHTML=`<span class="ok">${t('rtc_found')}</span>\n`+[...ips].map(i=>'  '+i).join('\n');
+        pc.close();return;
+      }
+      const m=e.candidate.candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9:]{6,})/i);
+      if(m){const ip=m[1];const loc=/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|fe80)/i.test(ip);ips.add(ip+' ('+(loc?t('rtc_local'):t('rtc_pub'))+')');}
+    };
+    pc.createOffer().then(o=>pc.setLocalDescription(o));
+    setTimeout(()=>{try{pc.close()}catch(e){}},2500);
+  }catch(e){out.innerHTML=`<span class="err">${t('rtc_unavail')}</span>`;}
+};
+/* ---------- Speed ---------- */
+$('#speedBtn').onclick=async()=>{
+  const btn=$('#speedBtn'),out=$('#speedOut');btn.disabled=true;
+  const set=(id,v)=>$(id).textContent=v; set('#spDown','—');set('#spUp','—');set('#spPing','—');
+  try{
+    out.innerHTML='<span class="spin"></span>'+t('sp_lat');
+    const pt=[];for(let i=0;i<5;i++){const s=performance.now();await fetch('https://speed.cloudflare.com/__down?bytes=1000&r='+Math.random(),{cache:'no-store'});pt.push(performance.now()-s);}
+    pt.sort((a,b)=>a-b);set('#spPing',pt[2].toFixed(0));
+    out.innerHTML='<span class="spin"></span>'+t('sp_dl');
+    const bytes=25e6;const s=performance.now();const resp=await fetch('https://speed.cloudflare.com/__down?bytes='+bytes+'&r='+Math.random(),{cache:'no-store'});
+    const buf=await resp.arrayBuffer();const dt=(performance.now()-s)/1000; set('#spDown',((buf.byteLength*8)/dt/1e6).toFixed(1));
+    out.innerHTML='<span class="spin"></span>'+t('sp_ul');
+    const payload=new Uint8Array(8e6);const su=performance.now();await fetch('https://speed.cloudflare.com/__up',{method:'POST',body:payload,cache:'no-store'});
+    const ut=(performance.now()-su)/1000; set('#spUp',((payload.byteLength*8)/ut/1e6).toFixed(1));
+    out.innerHTML=`<span class="ok">✓ ${t('speed_done')}</span>`;
+  }catch(e){out.innerHTML=`<span class="err">${t('speed_fail')}</span>`;}
+  btn.disabled=false;
+};
+
+/* ===================== init ===================== */
+buildLangSelector();
+applyLang(pickLang());
+loadIP();
+</script>
+</body>
+</html>
