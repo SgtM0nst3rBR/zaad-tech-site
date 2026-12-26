@@ -1,0 +1,10 @@
+# ads.txt do zaad-tech.com — autoriza as redes a venderem o inventário deste site.
+# Substitua os placeholders pelos IDs reais e republique.
+
+# --- Google AdSense / Ad Manager ---
+google.com, pub-2545099742663001, DIRECT, f08c47fec0942fa0
+
+# --- Taboola ---
+# Cole aqui as linhas exatas que a Taboola fornecer no painel (Monetize > ads.txt).
+# Exemplo do formato (NÃO use como está — pegue as linhas oficiais da sua conta):
+# taboola.com, 0000000, DIRECT, c228e6794e811fd7

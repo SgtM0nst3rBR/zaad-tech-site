@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zaad Tech</title>
 <meta name="description" id="metaDesc" content="">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2545099742663001" crossorigin="anonymous"></script>
 <style>
   :root{
     --bg:#0a0e14; --bg2:#0f1620; --card:#121a26; --card2:#16202e;
@@ -114,6 +116,12 @@
   .phase2 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .phase2 .tag{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:var(--amber);border-radius:8px;padding:6px 12px;font-size:.82rem}
 
+  /* ---- Ad slots (ocultos até configurar os IDs) ---- */
+  .adslot{display:none;margin:24px 0;text-align:center}
+  .adslot .adlabel{display:block;font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted2);margin-bottom:7px;opacity:.72}
+  .adslot .adbox{min-height:90px;display:flex;justify-content:center;align-items:center}
+  .adslot .adbox .adsbygoogle{display:block;width:100%}
+
   footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;text-align:center;color:var(--muted2);font-size:.85rem}
   footer b{color:var(--accent)}
   .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
@@ -156,6 +164,8 @@
     </div>
   </section>
 
+  <div class="adslot" data-net="adsense" data-ad="top"><span class="adlabel">Publicidade</span><div class="adbox"></div></div>
+
   <section class="block" id="score">
     <h2><span class="i">🛡</span> <span data-i18n="score_h2"></span></h2>
     <p class="hint" data-i18n="score_hint"></p>
@@ -195,6 +205,8 @@
       </div>
     </div>
   </section>
+
+  <div class="adslot" data-net="adsense" data-ad="mid"><span class="adlabel">Publicidade</span><div class="adbox"></div></div>
 
   <section class="block">
     <h2><span class="i">⚙</span> <span data-i18n="tools_h2"></span></h2>
@@ -268,6 +280,8 @@
       </div>
     </div>
   </section>
+
+  <div class="adslot" data-net="taboola" data-ad="feed"><span class="adlabel">Publicidade</span><div class="adbox"></div></div>
 
 </main>
 
@@ -613,10 +627,64 @@ $('#speedBtn').onclick=async()=>{
   btn.disabled=false;
 };
 
+/* ===================== Anúncios (AdSense + Taboola) =====================
+   >>> PREENCHA com os IDs da sua conta de editor. Enquanto vazios, os
+   slots ficam ocultos e o site funciona normalmente para os visitantes. <<< */
+const ADSENSE_CLIENT='ca-pub-2545099742663001';   // ID de editor do zaad-tech.com
+const ADSENSE_SLOTS={ top:'', mid:'' };  // data-ad-slot (número) de cada bloco
+const TABOOLA_ACCOUNT='';                // account/publisher da Taboola, ex: 'zaadtech-network'
+const TABOOLA_MODE='thumbnails-a';
+const TABOOLA_PLACEMENT='Below Article Thumbnails';
+
+const AD_LABELS={en:'Advertisement',pt:'Publicidade',es:'Publicidad',fr:'Publicité',de:'Werbung',it:'Pubblicità',ru:'Реклама'};
+function applyAdLabels(){
+  const sel=document.getElementById('langSel');
+  const lang=(sel&&sel.value)||(typeof pickLang==='function'?pickLang():'en');
+  const L=AD_LABELS[lang]||AD_LABELS.en;
+  document.querySelectorAll('.adlabel').forEach(e=>e.textContent=L);
+}
+function initAdsense(){
+  // O loader do AdSense já está no <head>. Aqui só criamos os blocos (ins) quando houver data-ad-slot.
+  if(!/^ca-pub-\d{10,}$/.test(ADSENSE_CLIENT)) return;
+  document.querySelectorAll('.adslot[data-net="adsense"]').forEach(slot=>{
+    const sid=ADSENSE_SLOTS[slot.dataset.ad];
+    if(!sid) return;
+    const ins=document.createElement('ins');
+    ins.className='adsbygoogle';
+    ins.style.display='block';
+    ins.setAttribute('data-ad-client',ADSENSE_CLIENT);
+    ins.setAttribute('data-ad-slot',sid);
+    ins.setAttribute('data-ad-format','auto');
+    ins.setAttribute('data-full-width-responsive','true');
+    slot.querySelector('.adbox').appendChild(ins);
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+    slot.style.display='block';
+  });
+}
+function initTaboola(){
+  if(!TABOOLA_ACCOUNT) return;
+  window._taboola=window._taboola||[];
+  _taboola.push({article:'auto'});
+  const l=document.createElement('script');
+  l.async=true;
+  l.src='https://cdn.taboola.com/libtrc/'+TABOOLA_ACCOUNT+'/loader.js';
+  document.head.appendChild(l);
+  document.querySelectorAll('.adslot[data-net="taboola"]').forEach(slot=>{
+    const id='taboola-'+(slot.dataset.ad||'feed');
+    slot.querySelector('.adbox').id=id;
+    _taboola.push({mode:TABOOLA_MODE,container:id,placement:TABOOLA_PLACEMENT,target_type:'mix'});
+    slot.style.display='block';
+  });
+  _taboola.push({flush:true});
+}
+function initAds(){ initAdsense(); initTaboola(); applyAdLabels(); }
+
 /* ===================== init ===================== */
 buildLangSelector();
 applyLang(pickLang());
 loadIP();
+initAds();
+(function(){const s=document.getElementById('langSel'); if(s) s.addEventListener('change',applyAdLabels);})();
 </script>
 </body>
 </html>
