@@ -288,6 +288,11 @@
 <footer class="wrap">
   <b>ZAAD TECH</b> — <span data-i18n="foot_tag"></span> &nbsp;·&nbsp; zaad-tech.com<br>
   <span style="color:var(--muted2);font-size:.78rem" data-i18n="foot_note"></span>
+  <div style="margin-top:10px;font-size:.82rem">
+    <a id="lnkPriv" href="privacidade.html" style="color:var(--muted);text-decoration:none"></a>
+    <span style="color:var(--muted2)">&nbsp;·&nbsp;</span>
+    <a id="lnkAbout" href="sobre.html" style="color:var(--muted);text-decoration:none"></a>
+  </div>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -637,11 +642,15 @@ const TABOOLA_MODE='thumbnails-a';
 const TABOOLA_PLACEMENT='Below Article Thumbnails';
 
 const AD_LABELS={en:'Advertisement',pt:'Publicidade',es:'Publicidad',fr:'Publicité',de:'Werbung',it:'Pubblicità',ru:'Реклама'};
+const FOOT_PRIV={en:'Privacy',pt:'Privacidade',es:'Privacidad',fr:'Confidentialité',de:'Datenschutz',it:'Privacy',ru:'Конфиденциальность'};
+const FOOT_ABOUT={en:'About',pt:'Sobre',es:'Acerca de',fr:'À propos',de:'Über',it:'Chi siamo',ru:'О нас'};
 function applyAdLabels(){
   const sel=document.getElementById('langSel');
   const lang=(sel&&sel.value)||(typeof pickLang==='function'?pickLang():'en');
   const L=AD_LABELS[lang]||AD_LABELS.en;
   document.querySelectorAll('.adlabel').forEach(e=>e.textContent=L);
+  const p=document.getElementById('lnkPriv'); if(p) p.textContent=FOOT_PRIV[lang]||FOOT_PRIV.en;
+  const a=document.getElementById('lnkAbout'); if(a) a.textContent=FOOT_ABOUT[lang]||FOOT_ABOUT.en;
 }
 function initAdsense(){
   // O loader do AdSense já está no <head>. Aqui só criamos os blocos (ins) quando houver data-ad-slot.

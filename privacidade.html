@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaad Tech — Política de Privacidade</title>
+<meta name="description" id="metaDesc" content="">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2545099742663001" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f1620; --card:#121a26; --line:#1f2b3a; --line2:#263548;
+    --txt:#e6edf5; --muted:#8aa0b8; --muted2:#5f7389; --accent:#22d3ee; --accent2:#3b82f6; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.10),transparent 60%),var(--bg);
+    color:var(--txt);line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased}
+  html[dir=rtl] body{text-align:right}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,14,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;text-decoration:none;color:var(--txt)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;font-weight:900}
+  .logo b{color:var(--accent)}
+  .langsel{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:6px 10px}
+  .langsel select{background:transparent;border:0;color:var(--txt);font-size:.9rem;outline:none;cursor:pointer}
+  .langsel svg{width:16px;height:16px;color:var(--muted)}
+  main{padding:40px 0 10px}
+  h1{font-size:1.9rem;margin-bottom:6px}
+  .updated{color:var(--muted2);font-size:.85rem;margin-bottom:26px}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .doc h2{font-size:1.15rem;margin:26px 0 10px;color:var(--accent)}
+  .doc h2:first-child{margin-top:0}
+  .doc p{color:#cdd9e6;margin-bottom:12px}
+  .doc a{color:var(--accent)}
+  .doc ul{margin:0 0 12px 22px;color:#cdd9e6}
+  .doc li{margin-bottom:6px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;text-align:center;color:var(--muted2);font-size:.85rem}
+  footer a{color:var(--muted);text-decoration:none;margin:0 8px}
+  footer a:hover{color:var(--accent)}
+  footer b{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="./"><span class="mark">Z</span>ZAAD<b>TECH</b></a>
+    <div class="langsel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+      <select id="langSel" aria-label="Language"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n="h1"></h1>
+  <div class="updated"><span data-i18n="updated"></span> 26/12/2026</div>
+  <div class="doc">
+    <h2 data-i18n="s1_h"></h2>
+    <p data-i18n="s1_p"></p>
+    <h2 data-i18n="s2_h"></h2>
+    <p data-i18n="s2_p"></p>
+    <ul><li data-i18n="s2_l1"></li><li data-i18n="s2_l2"></li><li data-i18n="s2_l3"></li></ul>
+    <h2 data-i18n="s3_h"></h2>
+    <p data-i18n="s3_p"></p>
+    <h2 data-i18n="s4_h"></h2>
+    <p data-i18n-html="s4_p"></p>
+    <h2 data-i18n="s5_h"></h2>
+    <p data-i18n-html="s5_p"></p>
+    <h2 data-i18n="s6_h"></h2>
+    <p data-i18n="s6_p"></p>
+    <h2 data-i18n="s7_h"></h2>
+    <p data-i18n="s7_p"></p>
+    <h2 data-i18n="s8_h"></h2>
+    <p data-i18n-html="s8_p"></p>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div><a href="./" data-i18n="f_home"></a> · <a href="./privacidade.html" data-i18n="f_priv"></a> · <a href="./sobre.html" data-i18n="f_about"></a></div>
+  <div style="margin-top:8px"><b>ZAAD TECH</b> — zaad-tech.com</div>
+</footer>
+
+<script>
+const PP={
+en:{_name:"English",_dir:"ltr",title:"Privacy Policy — Zaad Tech",desc:"How Zaad Tech handles data, cookies and advertising.",
+h1:"Privacy Policy",updated:"Last updated:",
+s1_h:"1. Overview",s1_p:"Zaad Tech (\u201cwe\u201d, \u201cthe site\u201d) provides network diagnostic tools at zaad-tech.com. This policy explains what information is processed when you use the site, how cookies are used, and the choices you have. By using the site you agree to this policy.",
+s2_h:"2. Information processed",s2_p:"The core tools run in your browser. We do not create accounts and we do not sell your personal data. Information handled includes:",
+s2_l1:"Technical data shown to you: your public IP address, approximate location, ISP/ASN, browser and device characteristics. This is displayed to you and not stored by us on a server.",
+s2_l2:"Queries you type into the tools (e.g. a domain for DNS or RDAP) are sent to the respective public API only to return the result.",
+s2_l3:"Standard log and cookie data collected by third-party providers (advertising, analytics) as described below.",
+s3_h:"3. Cookies",s3_p:"Cookies are small files stored on your device. We and our partners use cookies to remember your language preference, measure traffic, and deliver and personalize advertising. You can block or delete cookies in your browser settings; some features may then work differently.",
+s4_h:"4. Advertising and Google AdSense",s4_p:"This site uses Google AdSense to display ads. Google, as a third-party vendor, uses cookies to serve ads based on your prior visits to this and other sites. Google\u2019s use of advertising cookies enables it and its partners to serve ads to you. You can opt out of personalized advertising by visiting <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Google Ads Settings</a>, or opt out of third-party vendor cookies at <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Third-party services",s5_p:"To provide its features the site may call third-party services, each with its own privacy policy, including: Google (AdSense), IP/geolocation APIs, Cloudflare and Google public DNS, and OpenStreetMap for maps. These services may receive your IP address and request data in order to respond.",
+s6_h:"6. Data retention",s6_p:"We do not maintain our own database of visitors. Any retention by third-party providers is governed by their respective policies.",
+s7_h:"7. Children\u2019s privacy",s7_p:"The site is not directed to children under 13 (or the minimum age in your country), and we do not knowingly collect their data.",
+s8_h:"8. Changes and contact",s8_p:"We may update this policy and will revise the date above. For questions, contact us at <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Home",f_priv:"Privacy",f_about:"About"},
+
+pt:{_name:"Português",_dir:"ltr",title:"Política de Privacidade — Zaad Tech",desc:"Como a Zaad Tech trata dados, cookies e anúncios.",
+h1:"Política de Privacidade",updated:"Última atualização:",
+s1_h:"1. Visão geral",s1_p:"A Zaad Tech (\u201cnós\u201d, \u201co site\u201d) oferece ferramentas de diagnóstico de rede em zaad-tech.com. Esta política explica quais informações são tratadas quando você usa o site, como os cookies são usados e quais escolhas você tem. Ao usar o site, você concorda com esta política.",
+s2_h:"2. Informações tratadas",s2_p:"As ferramentas principais rodam no seu navegador. Não criamos contas e não vendemos seus dados pessoais. As informações tratadas incluem:",
+s2_l1:"Dados técnicos exibidos a você: seu endereço IP público, localização aproximada, provedor/ASN e características do navegador e do dispositivo. Isso é mostrado a você e não é armazenado por nós em servidor.",
+s2_l2:"Consultas que você digita nas ferramentas (ex.: um domínio para DNS ou RDAP) são enviadas à respectiva API pública apenas para retornar o resultado.",
+s2_l3:"Dados padrão de registro e cookies coletados por provedores terceiros (publicidade, análise), conforme descrito abaixo.",
+s3_h:"3. Cookies",s3_p:"Cookies são pequenos arquivos armazenados no seu dispositivo. Nós e nossos parceiros usamos cookies para lembrar sua preferência de idioma, medir o tráfego e exibir e personalizar anúncios. Você pode bloquear ou apagar cookies nas configurações do navegador; alguns recursos podem então funcionar de forma diferente.",
+s4_h:"4. Publicidade e Google AdSense",s4_p:"Este site usa o Google AdSense para exibir anúncios. O Google, como fornecedor terceiro, usa cookies para exibir anúncios com base em suas visitas anteriores a este e a outros sites. O uso de cookies de publicidade permite ao Google e a seus parceiros exibirem anúncios para você. Você pode desativar a publicidade personalizada nas <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Configurações de anúncios do Google</a> ou desativar cookies de fornecedores terceiros em <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Serviços de terceiros",s5_p:"Para fornecer seus recursos, o site pode chamar serviços de terceiros, cada um com sua própria política de privacidade, incluindo: Google (AdSense), APIs de IP/geolocalização, DNS público da Cloudflare e do Google, e OpenStreetMap para mapas. Esses serviços podem receber seu endereço IP e os dados da requisição para responder.",
+s6_h:"6. Retenção de dados",s6_p:"Não mantemos um banco de dados próprio de visitantes. Qualquer retenção por provedores terceiros é regida pelas políticas deles.",
+s7_h:"7. Privacidade de crianças",s7_p:"O site não é direcionado a menores de 13 anos (ou a idade mínima do seu país) e não coletamos conscientemente seus dados.",
+s8_h:"8. Alterações e contato",s8_p:"Podemos atualizar esta política e revisaremos a data acima. Em caso de dúvidas, entre em contato em <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Início",f_priv:"Privacidade",f_about:"Sobre"},
+
+es:{_name:"Español",_dir:"ltr",title:"Política de Privacidad — Zaad Tech",desc:"Cómo Zaad Tech trata los datos, las cookies y la publicidad.",
+h1:"Política de Privacidad",updated:"Última actualización:",
+s1_h:"1. Resumen",s1_p:"Zaad Tech (\u201cnosotros\u201d, \u201cel sitio\u201d) ofrece herramientas de diagnóstico de red en zaad-tech.com. Esta política explica qué información se trata cuando usas el sitio, cómo se usan las cookies y qué opciones tienes. Al usar el sitio aceptas esta política.",
+s2_h:"2. Información tratada",s2_p:"Las herramientas principales se ejecutan en tu navegador. No creamos cuentas ni vendemos tus datos personales. La información tratada incluye:",
+s2_l1:"Datos técnicos que se te muestran: tu dirección IP pública, ubicación aproximada, proveedor/ASN y características del navegador y del dispositivo. Esto se te muestra y no lo almacenamos en un servidor.",
+s2_l2:"Las consultas que escribes en las herramientas (p. ej. un dominio para DNS o RDAP) se envían a la API pública correspondiente solo para devolver el resultado.",
+s2_l3:"Datos estándar de registro y cookies recogidos por proveedores externos (publicidad, analítica), como se describe abajo.",
+s3_h:"3. Cookies",s3_p:"Las cookies son pequeños archivos almacenados en tu dispositivo. Nosotros y nuestros socios usamos cookies para recordar tu idioma, medir el tráfico y mostrar y personalizar la publicidad. Puedes bloquear o borrar las cookies en la configuración del navegador; algunas funciones pueden cambiar.",
+s4_h:"4. Publicidad y Google AdSense",s4_p:"Este sitio usa Google AdSense para mostrar anuncios. Google, como proveedor externo, usa cookies para mostrar anuncios según tus visitas previas a este y otros sitios. Puedes desactivar la publicidad personalizada en la <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Configuración de anuncios de Google</a> o rechazar las cookies de proveedores externos en <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Servicios de terceros",s5_p:"Para ofrecer sus funciones, el sitio puede llamar a servicios de terceros, cada uno con su propia política: Google (AdSense), APIs de IP/geolocalización, DNS público de Cloudflare y Google, y OpenStreetMap para mapas. Estos servicios pueden recibir tu IP y los datos de la petición para responder.",
+s6_h:"6. Conservación de datos",s6_p:"No mantenemos nuestra propia base de datos de visitantes. Cualquier conservación por parte de terceros se rige por sus políticas.",
+s7_h:"7. Privacidad de menores",s7_p:"El sitio no está dirigido a menores de 13 años (o la edad mínima de tu país) y no recogemos sus datos a sabiendas.",
+s8_h:"8. Cambios y contacto",s8_p:"Podemos actualizar esta política y revisaremos la fecha de arriba. Si tienes preguntas, escríbenos a <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Inicio",f_priv:"Privacidad",f_about:"Acerca de"},
+
+fr:{_name:"Français",_dir:"ltr",title:"Politique de confidentialité — Zaad Tech",desc:"Comment Zaad Tech traite les données, les cookies et la publicité.",
+h1:"Politique de confidentialité",updated:"Dernière mise à jour :",
+s1_h:"1. Aperçu",s1_p:"Zaad Tech (\u201cnous\u201d, \u201cle site\u201d) propose des outils de diagnostic réseau sur zaad-tech.com. Cette politique explique quelles informations sont traitées lorsque vous utilisez le site, comment les cookies sont utilisés et les choix dont vous disposez. En utilisant le site, vous acceptez cette politique.",
+s2_h:"2. Informations traitées",s2_p:"Les outils principaux s\u2019exécutent dans votre navigateur. Nous ne créons pas de comptes et ne vendons pas vos données personnelles. Les informations traitées comprennent :",
+s2_l1:"Données techniques qui vous sont affichées : votre adresse IP publique, votre localisation approximative, votre FAI/ASN et les caractéristiques du navigateur et de l\u2019appareil. Elles vous sont affichées et ne sont pas stockées par nous sur un serveur.",
+s2_l2:"Les requêtes que vous saisissez dans les outils (p. ex. un domaine pour DNS ou RDAP) sont envoyées à l\u2019API publique correspondante uniquement pour renvoyer le résultat.",
+s2_l3:"Données standard de journaux et de cookies collectées par des fournisseurs tiers (publicité, analyse), comme décrit ci-dessous.",
+s3_h:"3. Cookies",s3_p:"Les cookies sont de petits fichiers stockés sur votre appareil. Nous et nos partenaires utilisons des cookies pour mémoriser votre langue, mesurer l\u2019audience et diffuser et personnaliser la publicité. Vous pouvez bloquer ou supprimer les cookies dans votre navigateur ; certaines fonctions peuvent alors changer.",
+s4_h:"4. Publicité et Google AdSense",s4_p:"Ce site utilise Google AdSense pour afficher des annonces. Google, en tant que fournisseur tiers, utilise des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site et d\u2019autres. Vous pouvez désactiver la publicité personnalisée dans les <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Paramètres des annonces Google</a> ou refuser les cookies des fournisseurs tiers sur <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Services tiers",s5_p:"Pour fournir ses fonctions, le site peut appeler des services tiers, chacun ayant sa propre politique : Google (AdSense), API d\u2019IP/géolocalisation, DNS publics de Cloudflare et Google, et OpenStreetMap pour les cartes. Ces services peuvent recevoir votre IP et les données de la requête pour répondre.",
+s6_h:"6. Conservation des données",s6_p:"Nous ne tenons pas notre propre base de données de visiteurs. Toute conservation par des tiers est régie par leurs politiques.",
+s7_h:"7. Vie privée des enfants",s7_p:"Le site n\u2019est pas destiné aux enfants de moins de 13 ans (ou l\u2019âge minimum de votre pays) et nous ne collectons pas sciemment leurs données.",
+s8_h:"8. Modifications et contact",s8_p:"Nous pouvons mettre à jour cette politique et réviserons la date ci-dessus. Pour toute question, contactez-nous à <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Accueil",f_priv:"Confidentialité",f_about:"À propos"},
+
+de:{_name:"Deutsch",_dir:"ltr",title:"Datenschutzerklärung — Zaad Tech",desc:"Wie Zaad Tech mit Daten, Cookies und Werbung umgeht.",
+h1:"Datenschutzerklärung",updated:"Zuletzt aktualisiert:",
+s1_h:"1. Überblick",s1_p:"Zaad Tech (\u201ewir\u201c, \u201edie Website\u201c) bietet Netzwerk-Diagnosetools unter zaad-tech.com. Diese Erklärung beschreibt, welche Informationen bei der Nutzung der Website verarbeitet werden, wie Cookies verwendet werden und welche Wahlmöglichkeiten Sie haben. Mit der Nutzung der Website stimmen Sie dieser Erklärung zu.",
+s2_h:"2. Verarbeitete Informationen",s2_p:"Die Kernfunktionen laufen in Ihrem Browser. Wir legen keine Konten an und verkaufen Ihre personenbezogenen Daten nicht. Verarbeitet werden u. a.:",
+s2_l1:"Technische Daten, die Ihnen angezeigt werden: Ihre öffentliche IP-Adresse, ungefährer Standort, Provider/ASN sowie Browser- und Geräteeigenschaften. Diese werden Ihnen angezeigt und nicht von uns auf einem Server gespeichert.",
+s2_l2:"Anfragen, die Sie in die Tools eingeben (z. B. eine Domain für DNS oder RDAP), werden nur zur Rückgabe des Ergebnisses an die jeweilige öffentliche API gesendet.",
+s2_l3:"Übliche Protokoll- und Cookie-Daten, die von Drittanbietern (Werbung, Analyse) erfasst werden, wie unten beschrieben.",
+s3_h:"3. Cookies",s3_p:"Cookies sind kleine Dateien, die auf Ihrem Gerät gespeichert werden. Wir und unsere Partner verwenden Cookies, um Ihre Sprache zu merken, den Verkehr zu messen und Werbung auszuliefern und zu personalisieren. Sie können Cookies in den Browser-Einstellungen blockieren oder löschen; einige Funktionen können sich dann ändern.",
+s4_h:"4. Werbung und Google AdSense",s4_p:"Diese Website nutzt Google AdSense zur Anzeige von Werbung. Google verwendet als Drittanbieter Cookies, um Anzeigen auf Grundlage Ihrer früheren Besuche dieser und anderer Websites auszuliefern. Sie können personalisierte Werbung in den <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Google-Anzeigeneinstellungen</a> deaktivieren oder Cookies von Drittanbietern unter <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a> ablehnen.",
+s5_h:"5. Drittanbieterdienste",s5_p:"Zur Bereitstellung der Funktionen kann die Website Drittanbieterdienste aufrufen, jeweils mit eigener Datenschutzerklärung: Google (AdSense), IP-/Geolokalisierungs-APIs, öffentliche DNS von Cloudflare und Google sowie OpenStreetMap für Karten. Diese Dienste können Ihre IP und die Anfragedaten erhalten, um zu antworten.",
+s6_h:"6. Speicherdauer",s6_p:"Wir führen keine eigene Besucherdatenbank. Jegliche Speicherung durch Drittanbieter unterliegt deren Richtlinien.",
+s7_h:"7. Datenschutz für Kinder",s7_p:"Die Website richtet sich nicht an Kinder unter 13 Jahren (oder dem Mindestalter Ihres Landes), und wir erheben wissentlich keine Daten von ihnen.",
+s8_h:"8. Änderungen und Kontakt",s8_p:"Wir können diese Erklärung aktualisieren und passen das obige Datum an. Bei Fragen kontaktieren Sie uns unter <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Start",f_priv:"Datenschutz",f_about:"Über"},
+
+it:{_name:"Italiano",_dir:"ltr",title:"Informativa sulla privacy — Zaad Tech",desc:"Come Zaad Tech tratta dati, cookie e pubblicità.",
+h1:"Informativa sulla privacy",updated:"Ultimo aggiornamento:",
+s1_h:"1. Panoramica",s1_p:"Zaad Tech (\u201cnoi\u201d, \u201cil sito\u201d) offre strumenti di diagnostica di rete su zaad-tech.com. Questa informativa spiega quali dati vengono trattati quando usi il sito, come vengono usati i cookie e quali scelte hai. Usando il sito accetti questa informativa.",
+s2_h:"2. Informazioni trattate",s2_p:"Gli strumenti principali funzionano nel tuo browser. Non creiamo account e non vendiamo i tuoi dati personali. Le informazioni trattate includono:",
+s2_l1:"Dati tecnici mostrati a te: il tuo indirizzo IP pubblico, posizione approssimativa, provider/ASN e caratteristiche del browser e del dispositivo. Vengono mostrati a te e non salvati da noi su un server.",
+s2_l2:"Le richieste che digiti negli strumenti (es. un dominio per DNS o RDAP) vengono inviate alla relativa API pubblica solo per restituire il risultato.",
+s2_l3:"Dati standard di log e cookie raccolti da fornitori terzi (pubblicità, analisi), come descritto sotto.",
+s3_h:"3. Cookie",s3_p:"I cookie sono piccoli file memorizzati sul tuo dispositivo. Noi e i nostri partner usiamo i cookie per ricordare la tua lingua, misurare il traffico e mostrare e personalizzare la pubblicità. Puoi bloccare o eliminare i cookie nelle impostazioni del browser; alcune funzioni potrebbero cambiare.",
+s4_h:"4. Pubblicità e Google AdSense",s4_p:"Questo sito usa Google AdSense per mostrare annunci. Google, come fornitore terzo, usa i cookie per mostrare annunci in base alle tue visite precedenti a questo e ad altri siti. Puoi disattivare la pubblicità personalizzata nelle <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Impostazioni annunci Google</a> o rifiutare i cookie dei fornitori terzi su <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Servizi di terze parti",s5_p:"Per fornire le sue funzioni il sito può richiamare servizi di terze parti, ciascuno con la propria informativa: Google (AdSense), API di IP/geolocalizzazione, DNS pubblici di Cloudflare e Google e OpenStreetMap per le mappe. Questi servizi possono ricevere il tuo IP e i dati della richiesta per rispondere.",
+s6_h:"6. Conservazione dei dati",s6_p:"Non manteniamo un database di visitatori. Qualsiasi conservazione da parte di terzi è regolata dalle loro informative.",
+s7_h:"7. Privacy dei minori",s7_p:"Il sito non è rivolto a minori di 13 anni (o l\u2019età minima del tuo paese) e non raccogliamo consapevolmente i loro dati.",
+s8_h:"8. Modifiche e contatti",s8_p:"Possiamo aggiornare questa informativa e rivedremo la data sopra. Per domande, scrivici a <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Home",f_priv:"Privacy",f_about:"Chi siamo"},
+
+ru:{_name:"Русский",_dir:"ltr",title:"Политика конфиденциальности — Zaad Tech",desc:"Как Zaad Tech обрабатывает данные, файлы cookie и рекламу.",
+h1:"Политика конфиденциальности",updated:"Последнее обновление:",
+s1_h:"1. Обзор",s1_p:"Zaad Tech (\u00abмы\u00bb, \u00abсайт\u00bb) предоставляет инструменты сетевой диагностики на zaad-tech.com. Эта политика объясняет, какая информация обрабатывается при использовании сайта, как применяются файлы cookie и какие у вас есть возможности выбора. Используя сайт, вы соглашаетесь с этой политикой.",
+s2_h:"2. Обрабатываемая информация",s2_p:"Основные инструменты работают в вашем браузере. Мы не создаём учётные записи и не продаём ваши персональные данные. Обрабатываемая информация включает:",
+s2_l1:"Технические данные, показываемые вам: ваш публичный IP-адрес, приблизительное местоположение, провайдер/ASN и характеристики браузера и устройства. Это показывается вам и не хранится нами на сервере.",
+s2_l2:"Запросы, которые вы вводите в инструменты (например, домен для DNS или RDAP), отправляются в соответствующий публичный API только для возврата результата.",
+s2_l3:"Стандартные журналы и данные cookie, собираемые сторонними поставщиками (реклама, аналитика), как описано ниже.",
+s3_h:"3. Файлы cookie",s3_p:"Cookie — это небольшие файлы, сохраняемые на вашем устройстве. Мы и наши партнёры используем cookie, чтобы запоминать язык, измерять трафик, показывать и персонализировать рекламу. Вы можете блокировать или удалять cookie в настройках браузера; некоторые функции могут работать иначе.",
+s4_h:"4. Реклама и Google AdSense",s4_p:"Этот сайт использует Google AdSense для показа рекламы. Google как сторонний поставщик использует cookie для показа рекламы на основе ваших прежних посещений этого и других сайтов. Вы можете отключить персонализированную рекламу в <a href=\"https://adssettings.google.com\" target=\"_blank\" rel=\"noopener\">Настройках рекламы Google</a> или отказаться от cookie сторонних поставщиков на <a href=\"https://www.aboutads.info/choices\" target=\"_blank\" rel=\"noopener\">aboutads.info/choices</a>.",
+s5_h:"5. Сторонние сервисы",s5_p:"Для работы функций сайт может обращаться к сторонним сервисам, у каждого своя политика: Google (AdSense), API IP/геолокации, публичные DNS Cloudflare и Google, OpenStreetMap для карт. Эти сервисы могут получать ваш IP и данные запроса, чтобы ответить.",
+s6_h:"6. Хранение данных",s6_p:"Мы не ведём собственную базу данных посетителей. Любое хранение сторонними поставщиками регулируется их политиками.",
+s7_h:"7. Конфиденциальность детей",s7_p:"Сайт не предназначен для детей младше 13 лет (или минимального возраста в вашей стране), и мы сознательно не собираем их данные.",
+s8_h:"8. Изменения и контакты",s8_p:"Мы можем обновлять эту политику и будем менять дату выше. По вопросам пишите на <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>.",
+f_home:"Главная",f_priv:"Конфиденциальность",f_about:"О нас"}
+};
+
+const $=s=>document.querySelector(s);
+function t(k){const L=PP[curLang]||PP.en;return L[k]!=null?L[k]:(PP.en[k]||k);}
+let curLang='en';
+function pickLang(){
+  const saved=localStorage.getItem('lang'); if(saved&&PP[saved]) return saved;
+  for(const l of (navigator.languages||[navigator.language||'en'])){
+    const c=(l||'').slice(0,2).toLowerCase(); if(PP[c]) return c;
+  }
+  return 'pt';
+}
+function applyLang(lang){
+  curLang=PP[lang]?lang:'en'; const L=PP[curLang];
+  document.documentElement.lang=curLang; document.documentElement.dir=L._dir||'ltr';
+  document.title=L.title; const md=$('#metaDesc'); if(md) md.content=L.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.getAttribute('data-i18n')));
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.getAttribute('data-i18n-html')));
+  const sel=$('#langSel'); if(sel) sel.value=curLang; localStorage.setItem('lang',curLang);
+}
+function buildLangSelector(){
+  const sel=$('#langSel'); sel.innerHTML='';
+  Object.keys(PP).forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=PP[code]._name;sel.appendChild(o);});
+  sel.addEventListener('change',()=>applyLang(sel.value));
+}
+buildLangSelector();
+applyLang(pickLang());
+</script>
+</body>
+</html>

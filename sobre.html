@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaad Tech — Sobre</title>
+<meta name="description" id="metaDesc" content="">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2545099742663001" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f1620; --card:#121a26; --line:#1f2b3a; --line2:#263548;
+    --txt:#e6edf5; --muted:#8aa0b8; --muted2:#5f7389; --accent:#22d3ee; --accent2:#3b82f6; --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.10),transparent 60%),var(--bg);
+    color:var(--txt);line-height:1.65;min-height:100vh;-webkit-font-smoothing:antialiased}
+  html[dir=rtl] body{text-align:right}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:rgba(10,14,20,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;text-decoration:none;color:var(--txt)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#041018;font-weight:900}
+  .logo b{color:var(--accent)}
+  .langsel{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:6px 10px}
+  .langsel select{background:transparent;border:0;color:var(--txt);font-size:.9rem;outline:none;cursor:pointer}
+  .langsel svg{width:16px;height:16px;color:var(--muted)}
+  main{padding:40px 0 10px}
+  h1{font-size:1.9rem;margin-bottom:22px}
+  .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .doc h2{font-size:1.15rem;margin:24px 0 10px;color:var(--accent)}
+  .doc h2:first-child{margin-top:0}
+  .doc p{color:#cdd9e6;margin-bottom:12px}
+  .doc a{color:var(--accent)}
+  .doc ul{margin:0 0 12px 22px;color:#cdd9e6}
+  .doc li{margin-bottom:6px}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;text-align:center;color:var(--muted2);font-size:.85rem}
+  footer a{color:var(--muted);text-decoration:none;margin:0 8px}
+  footer a:hover{color:var(--accent)}
+  footer b{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="./"><span class="mark">Z</span>ZAAD<b>TECH</b></a>
+    <div class="langsel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+      <select id="langSel" aria-label="Language"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i18n="h1"></h1>
+  <div class="doc">
+    <h2 data-i18n="s1_h"></h2>
+    <p data-i18n="s1_p"></p>
+    <h2 data-i18n="s2_h"></h2>
+    <p data-i18n="s2_p"></p>
+    <ul><li data-i18n="s2_l1"></li><li data-i18n="s2_l2"></li><li data-i18n="s2_l3"></li><li data-i18n="s2_l4"></li></ul>
+    <h2 data-i18n="s3_h"></h2>
+    <p data-i18n-html="s3_p"></p>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div><a href="./" data-i18n="f_home"></a> · <a href="./privacidade.html" data-i18n="f_priv"></a> · <a href="./sobre.html" data-i18n="f_about"></a></div>
+  <div style="margin-top:8px"><b>ZAAD TECH</b> — zaad-tech.com</div>
+</footer>
+
+<script>
+const PP={
+en:{_name:"English",_dir:"ltr",title:"About — Zaad Tech",desc:"About Zaad Tech, free online network and IP tools.",
+h1:"About Zaad Tech",
+s1_h:"What is Zaad Tech?",s1_p:"Zaad Tech is a free set of online tools to check your public IP address and diagnose your network connection — fast, no sign-up, and privacy-friendly. The tools run in your browser.",
+s2_h:"What you can do here",s2_p:"The site currently offers:",
+s2_l1:"See your public IPv4/IPv6, location, ISP and ASN.",
+s2_l2:"An IP reputation score (residential, datacenter or mobile).",
+s2_l3:"DNS lookup, RDAP, WebRTC leak test and a connection speed test.",
+s2_l4:"Automatic interface in several languages.",
+s3_h:"Contact",s3_p:"Questions or suggestions? Write to <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. See also our <a href=\"./privacidade.html\">Privacy Policy</a>.",
+f_home:"Home",f_priv:"Privacy",f_about:"About"},
+
+pt:{_name:"Português",_dir:"ltr",title:"Sobre — Zaad Tech",desc:"Sobre a Zaad Tech, ferramentas gratuitas de rede e IP online.",
+h1:"Sobre a Zaad Tech",
+s1_h:"O que é a Zaad Tech?",s1_p:"A Zaad Tech é um conjunto gratuito de ferramentas online para ver seu endereço IP público e diagnosticar sua conexão de rede — rápido, sem cadastro e respeitando sua privacidade. As ferramentas rodam no seu navegador.",
+s2_h:"O que você pode fazer aqui",s2_p:"Atualmente o site oferece:",
+s2_l1:"Ver seu IPv4/IPv6 público, localização, provedor e ASN.",
+s2_l2:"Uma pontuação de reputação do IP (residencial, datacenter ou móvel).",
+s2_l3:"Consulta DNS, RDAP, teste de vazamento WebRTC e teste de velocidade da conexão.",
+s2_l4:"Interface automática em vários idiomas.",
+s3_h:"Contato",s3_p:"Dúvidas ou sugestões? Escreva para <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. Veja também nossa <a href=\"./privacidade.html\">Política de Privacidade</a>.",
+f_home:"Início",f_priv:"Privacidade",f_about:"Sobre"},
+
+es:{_name:"Español",_dir:"ltr",title:"Acerca de — Zaad Tech",desc:"Acerca de Zaad Tech, herramientas gratuitas de red e IP en línea.",
+h1:"Acerca de Zaad Tech",
+s1_h:"¿Qué es Zaad Tech?",s1_p:"Zaad Tech es un conjunto gratuito de herramientas en línea para ver tu dirección IP pública y diagnosticar tu conexión de red: rápido, sin registro y respetando tu privacidad. Las herramientas se ejecutan en tu navegador.",
+s2_h:"Qué puedes hacer aquí",s2_p:"Actualmente el sitio ofrece:",
+s2_l1:"Ver tu IPv4/IPv6 pública, ubicación, proveedor y ASN.",
+s2_l2:"Una puntuación de reputación de IP (residencial, centro de datos o móvil).",
+s2_l3:"Consulta DNS, RDAP, prueba de fuga WebRTC y prueba de velocidad de conexión.",
+s2_l4:"Interfaz automática en varios idiomas.",
+s3_h:"Contacto",s3_p:"¿Preguntas o sugerencias? Escribe a <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. Consulta también nuestra <a href=\"./privacidade.html\">Política de Privacidad</a>.",
+f_home:"Inicio",f_priv:"Privacidad",f_about:"Acerca de"},
+
+fr:{_name:"Français",_dir:"ltr",title:"À propos — Zaad Tech",desc:"À propos de Zaad Tech, outils réseau et IP en ligne gratuits.",
+h1:"À propos de Zaad Tech",
+s1_h:"Qu\u2019est-ce que Zaad Tech ?",s1_p:"Zaad Tech est un ensemble gratuit d\u2019outils en ligne pour voir votre adresse IP publique et diagnostiquer votre connexion réseau — rapide, sans inscription et respectueux de la vie privée. Les outils s\u2019exécutent dans votre navigateur.",
+s2_h:"Ce que vous pouvez faire ici",s2_p:"Le site propose actuellement :",
+s2_l1:"Voir votre IPv4/IPv6 publique, votre localisation, votre FAI et votre ASN.",
+s2_l2:"Un score de réputation d\u2019IP (résidentiel, centre de données ou mobile).",
+s2_l3:"Requête DNS, RDAP, test de fuite WebRTC et test de débit.",
+s2_l4:"Interface automatique en plusieurs langues.",
+s3_h:"Contact",s3_p:"Des questions ou des suggestions ? Écrivez à <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. Voir aussi notre <a href=\"./privacidade.html\">Politique de confidentialité</a>.",
+f_home:"Accueil",f_priv:"Confidentialité",f_about:"À propos"},
+
+de:{_name:"Deutsch",_dir:"ltr",title:"Über — Zaad Tech",desc:"Über Zaad Tech, kostenlose Online-Netzwerk- und IP-Tools.",
+h1:"Über Zaad Tech",
+s1_h:"Was ist Zaad Tech?",s1_p:"Zaad Tech ist eine kostenlose Sammlung von Online-Tools, um Ihre öffentliche IP-Adresse anzuzeigen und Ihre Netzwerkverbindung zu diagnostizieren — schnell, ohne Anmeldung und datenschutzfreundlich. Die Tools laufen in Ihrem Browser.",
+s2_h:"Was Sie hier tun können",s2_p:"Die Website bietet derzeit:",
+s2_l1:"Ihre öffentliche IPv4/IPv6, Standort, Provider und ASN anzeigen.",
+s2_l2:"Einen IP-Reputations-Score (Privat, Rechenzentrum oder Mobil).",
+s2_l3:"DNS-Abfrage, RDAP, WebRTC-Leak-Test und Geschwindigkeitstest.",
+s2_l4:"Automatische Oberfläche in mehreren Sprachen.",
+s3_h:"Kontakt",s3_p:"Fragen oder Anregungen? Schreiben Sie an <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. Siehe auch unsere <a href=\"./privacidade.html\">Datenschutzerklärung</a>.",
+f_home:"Start",f_priv:"Datenschutz",f_about:"Über"},
+
+it:{_name:"Italiano",_dir:"ltr",title:"Informazioni — Zaad Tech",desc:"Informazioni su Zaad Tech, strumenti di rete e IP online gratuiti.",
+h1:"Informazioni su Zaad Tech",
+s1_h:"Che cos\u2019è Zaad Tech?",s1_p:"Zaad Tech è un insieme gratuito di strumenti online per vedere il tuo indirizzo IP pubblico e diagnosticare la tua connessione di rete — veloce, senza registrazione e rispettoso della privacy. Gli strumenti funzionano nel tuo browser.",
+s2_h:"Cosa puoi fare qui",s2_p:"Attualmente il sito offre:",
+s2_l1:"Vedere il tuo IPv4/IPv6 pubblico, posizione, provider e ASN.",
+s2_l2:"Un punteggio di reputazione IP (residenziale, data center o mobile).",
+s2_l3:"Ricerca DNS, RDAP, test di leak WebRTC e test di velocità.",
+s2_l4:"Interfaccia automatica in più lingue.",
+s3_h:"Contatti",s3_p:"Domande o suggerimenti? Scrivi a <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. Vedi anche la nostra <a href=\"./privacidade.html\">Informativa sulla privacy</a>.",
+f_home:"Home",f_priv:"Privacy",f_about:"Chi siamo"},
+
+ru:{_name:"Русский",_dir:"ltr",title:"О сайте — Zaad Tech",desc:"О Zaad Tech, бесплатные онлайн-инструменты сети и IP.",
+h1:"О Zaad Tech",
+s1_h:"Что такое Zaad Tech?",s1_p:"Zaad Tech — это бесплатный набор онлайн-инструментов, чтобы узнать ваш публичный IP-адрес и проверить сетевое подключение — быстро, без регистрации и с заботой о конфиденциальности. Инструменты работают в вашем браузере.",
+s2_h:"Что здесь можно сделать",s2_p:"Сейчас сайт предлагает:",
+s2_l1:"Посмотреть ваш публичный IPv4/IPv6, местоположение, провайдера и ASN.",
+s2_l2:"Оценку репутации IP (домашний, дата-центр или мобильный).",
+s2_l3:"DNS-запрос, RDAP, тест утечки WebRTC и тест скорости соединения.",
+s2_l4:"Автоматический интерфейс на нескольких языках.",
+s3_h:"Контакты",s3_p:"Вопросы или предложения? Пишите на <a href=\"mailto:contato@zaad-tech.com\">contato@zaad-tech.com</a>. См. также нашу <a href=\"./privacidade.html\">Политику конфиденциальности</a>.",
+f_home:"Главная",f_priv:"Конфиденциальность",f_about:"О нас"}
+};
+
+const $=s=>document.querySelector(s);
+function t(k){const L=PP[curLang]||PP.en;return L[k]!=null?L[k]:(PP.en[k]||k);}
+let curLang='en';
+function pickLang(){
+  const saved=localStorage.getItem('lang'); if(saved&&PP[saved]) return saved;
+  for(const l of (navigator.languages||[navigator.language||'en'])){
+    const c=(l||'').slice(0,2).toLowerCase(); if(PP[c]) return c;
+  }
+  return 'pt';
+}
+function applyLang(lang){
+  curLang=PP[lang]?lang:'en'; const L=PP[curLang];
+  document.documentElement.lang=curLang; document.documentElement.dir=L._dir||'ltr';
+  document.title=L.title; const md=$('#metaDesc'); if(md) md.content=L.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.getAttribute('data-i18n')));
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>e.innerHTML=t(e.getAttribute('data-i18n-html')));
+  const sel=$('#langSel'); if(sel) sel.value=curLang; localStorage.setItem('lang',curLang);
+}
+function buildLangSelector(){
+  const sel=$('#langSel'); sel.innerHTML='';
+  Object.keys(PP).forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=PP[code]._name;sel.appendChild(o);});
+  sel.addEventListener('change',()=>applyLang(sel.value));
+}
+buildLangSelector();
+applyLang(pickLang());
+</script>
+</body>
+</html>
